@@ -1,0 +1,574 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:5743e067-c0a9-4aae-9c5e-cd7d9e0bca33",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-03T06:30:45Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "pqc-inventory",
+          "version": "0.1.0"
+        }
+      ]
+    },
+    "component": {
+      "type": "application",
+      "name": "sample",
+      "bom-ref": "root"
+    }
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/3des@block-cipher",
+      "name": "3DES",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-inventory:category",
+          "value": "legacy"
+        },
+        {
+          "name": "pqc-inventory:recommendation",
+          "value": "Replace with a modern algorithm (SHA-384/SHA-512 for hashing, AES-256-GCM for encryption)."
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "java/Signer.java",
+            "line": 6,
+            "additionalContext": "Cipher c = Cipher.getInstance(\"DESede/CBC/PKCS5Padding\");"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/aes-128@block-cipher",
+      "name": "AES-128",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "nistQuantumSecurityLevel": 1
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-inventory:category",
+          "value": "cnsa2-gap"
+        },
+        {
+          "name": "pqc-inventory:recommendation",
+          "value": "Use AES-256 (CNSA 2.0 requires 256-bit keys)."
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "py/signing.py",
+            "line": 9,
+            "additionalContext": "cipher = \"AES-128-GCM\""
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdh@key-agree",
+      "name": "ECDH",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "cryptoFunctions": [
+            "keygen"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-inventory:category",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqc-inventory:recommendation",
+          "value": "ML-KEM-1024 (FIPS 203) per CNSA 2.0; in TLS, enable hybrid X25519MLKEM768 now as a transition step."
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "java/Signer.java",
+            "line": 5,
+            "additionalContext": "KeyAgreement ka = KeyAgreement.getInstance(\"ECDH\");"
+          },
+          {
+            "location": "js/auth.ts",
+            "line": 4,
+            "additionalContext": "const ecdh = createECDH(\"prime256v1\");"
+          },
+          {
+            "location": "py/signing.py",
+            "line": 7,
+            "additionalContext": "shared = ec_key.exchange(ec.ECDH(), ec_key.public_key())"
+          },
+          {
+            "location": "config/nginx.conf",
+            "line": 3,
+            "additionalContext": "ssl_ecdh_curve X25519:prime256v1:secp384r1;"
+          },
+          {
+            "location": "config/sshd_config",
+            "line": 1,
+            "additionalContext": "KexAlgorithms curve25519-sha256,ecdh-sha2-nistp256"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdsa@signature",
+      "name": "ECDSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-inventory:category",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqc-inventory:recommendation",
+          "value": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures."
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "c/tls.c",
+            "line": 4,
+            "additionalContext": "EC_KEY *k = EC_KEY_new_by_curve_name(NID_X9_62_prime256v1);"
+          },
+          {
+            "location": "go/main.go",
+            "line": 4,
+            "additionalContext": "\"crypto/ecdsa\""
+          },
+          {
+            "location": "java/Signer.java",
+            "line": 4,
+            "additionalContext": "Signature s = Signature.getInstance(\"SHA256withECDSA\");"
+          },
+          {
+            "location": "js/auth.ts",
+            "line": 5,
+            "additionalContext": "const token = jwt.sign(payload, key, { algorithm: \"ES256\" });"
+          },
+          {
+            "location": "js/auth.ts",
+            "line": 6,
+            "additionalContext": "const k = await crypto.subtle.generateKey({ name: \"ECDSA\", namedCurve: \"P-256\" }, true, [\"sign\"]);"
+          },
+          {
+            "location": "keys/signing.key",
+            "line": 1,
+            "additionalContext": "ECDSA secp256r1 private key (secret committed to the repo?)"
+          },
+          {
+            "location": "py/signing.py",
+            "line": 5,
+            "additionalContext": "ec_key = ec.generate_private_key(ec.SECP256R1())"
+          },
+          {
+            "location": "go/main.go",
+            "line": 10,
+            "additionalContext": "var curve = elliptic.P256()"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/eddsa@signature",
+      "name": "EdDSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-inventory:category",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqc-inventory:recommendation",
+          "value": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures."
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "py/signing.py",
+            "line": 2,
+            "additionalContext": "from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey"
+          },
+          {
+            "location": "py/signing.py",
+            "line": 6,
+            "additionalContext": "ed = Ed25519PrivateKey.generate()"
+          },
+          {
+            "location": "keys/deploy.pub",
+            "line": 1,
+            "additionalContext": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIExampleKeyDataOnlyForTests user@example"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/md5@hash",
+      "name": "MD5",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-inventory:category",
+          "value": "legacy"
+        },
+        {
+          "name": "pqc-inventory:recommendation",
+          "value": "Replace with a modern algorithm (SHA-384/SHA-512 for hashing, AES-256-GCM for encryption)."
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "py/signing.py",
+            "line": 8,
+            "additionalContext": "legacy = hashlib.md5(b\"data\")"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ml-dsa-87@signature",
+      "name": "ML-DSA-87",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-inventory:category",
+          "value": "quantum-safe"
+        },
+        {
+          "name": "pqc-inventory:recommendation",
+          "value": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures."
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "py/pqc.py",
+            "line": 4,
+            "additionalContext": "sig = oqs.Signature(\"ML-DSA-87\")"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ml-kem@kem",
+      "name": "ML-KEM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-inventory:category",
+          "value": "quantum-safe"
+        },
+        {
+          "name": "pqc-inventory:recommendation",
+          "value": "ML-KEM-1024 (FIPS 203) per CNSA 2.0; in TLS, enable hybrid X25519MLKEM768 now as a transition step."
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go/main.go",
+            "line": 6,
+            "additionalContext": "\"crypto/mlkem\""
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ml-kem-1024@kem",
+      "name": "ML-KEM-1024",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate"
+          ],
+          "nistQuantumSecurityLevel": 5
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-inventory:category",
+          "value": "quantum-safe"
+        },
+        {
+          "name": "pqc-inventory:recommendation",
+          "value": "ML-KEM-1024 (FIPS 203) per CNSA 2.0; in TLS, enable hybrid X25519MLKEM768 now as a transition step."
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "py/pqc.py",
+            "line": 3,
+            "additionalContext": "kem = oqs.KeyEncapsulation(\"ML-KEM-1024\")"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa@pke",
+      "name": "RSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-inventory:category",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqc-inventory:recommendation",
+          "value": "ML-KEM-1024 for key establishment and ML-DSA-87 for signatures (CNSA 2.0); RSA encryption has no drop-in PQC equivalent, so move to KEM-based key establishment."
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "c/tls.c",
+            "line": 3,
+            "additionalContext": "RSA *r = RSA_new();"
+          },
+          {
+            "location": "go/main.go",
+            "line": 7,
+            "additionalContext": "\"crypto/rsa\""
+          },
+          {
+            "location": "java/Signer.java",
+            "line": 3,
+            "additionalContext": "KeyPairGenerator kpg = KeyPairGenerator.getInstance(\"RSA\");"
+          },
+          {
+            "location": "js/auth.ts",
+            "line": 2,
+            "additionalContext": "const { privateKey } = generateKeyPairSync(\"rsa\", { modulusLength: 2048 });"
+          },
+          {
+            "location": "py/signing.py",
+            "line": 4,
+            "additionalContext": "key = rsa.generate_private_key(public_exponent=65537, key_size=2048)"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa@signature",
+      "name": "RSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-inventory:category",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqc-inventory:recommendation",
+          "value": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures."
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "js/auth.ts",
+            "line": 3,
+            "additionalContext": "const signer = createSign(\"RSA-SHA256\");"
+          },
+          {
+            "location": "keys/server.crt",
+            "line": 1,
+            "additionalContext": "certificate CN=test.example: RSA-2048, expires 2035-12-30"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/x25519mlkem768@kem",
+      "name": "X25519MLKEM768",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-inventory:category",
+          "value": "quantum-safe"
+        },
+        {
+          "name": "pqc-inventory:recommendation",
+          "value": "ML-KEM-1024 (FIPS 203) per CNSA 2.0; in TLS, enable hybrid X25519MLKEM768 now as a transition step."
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "config/hybrid.conf",
+            "line": 1,
+            "additionalContext": "ssl_ecdh_curve X25519MLKEM768:X25519;"
+          }
+        ]
+      }
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib/cryptography@requirements.txt",
+      "name": "cryptography",
+      "properties": [
+        {
+          "name": "pqc-inventory:note",
+          "value": "classical crypto library"
+        },
+        {
+          "name": "pqc-inventory:location",
+          "value": "requirements.txt:1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib/pyjwt@requirements.txt",
+      "name": "pyjwt",
+      "properties": [
+        {
+          "name": "pqc-inventory:note",
+          "value": "classical crypto library"
+        },
+        {
+          "name": "pqc-inventory:location",
+          "value": "requirements.txt:2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib/liboqs-python@requirements.txt",
+      "name": "liboqs-python",
+      "properties": [
+        {
+          "name": "pqc-inventory:note",
+          "value": "post-quantum capable"
+        },
+        {
+          "name": "pqc-inventory:location",
+          "value": "requirements.txt:3"
+        }
+      ]
+    }
+  ]
+}

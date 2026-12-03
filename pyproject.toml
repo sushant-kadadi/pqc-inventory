@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pqc-inventory"
+version = "0.1.0"
+description = "Find quantum-vulnerable cryptography in code, configs, keys and dependencies; generate a CBOM and gate new risks in CI."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Sushant Kadadi" }]
+keywords = ["post-quantum", "pqc", "cbom", "cnsa-2.0", "cryptography", "supply-chain-security", "sarif"]
+dependencies = ["cryptography>=42"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[project.scripts]
+pqc-inventory = "pqc_inventory.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["pqc_inventory*"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+extend-exclude = ["tests/fixtures"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+per-file-ignores = { "pqc_inventory/rules.py" = ["E501"] }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

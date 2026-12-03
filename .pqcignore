@@ -1,0 +1,8 @@
+# Test fixtures and the rule definitions intentionally contain crypto patterns.
+tests/
+pqc_inventory/rules.py
+examples/
+# The scanner's own key-type checks and algorithm tables name classical algorithms.
+pqc_inventory/certs.py
+pqc_inventory/formats.py
+pqc_inventory/scanner.py

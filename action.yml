@@ -1,0 +1,73 @@
+name: "pqc-inventory"
+description: "Find quantum-vulnerable cryptography, generate a CBOM, and fail CI on new quantum-vulnerable crypto."
+author: "Sushant Kadadi"
+branding:
+  icon: "shield"
+  color: "blue"
+
+inputs:
+  path:
+    description: "Directory to scan"
+    default: "."
+  fail-on:
+    description: "none | any | new (new = only findings missing from the baseline file)"
+    default: "new"
+  baseline:
+    description: "Baseline file path (default: <path>/.pqc-baseline.json)"
+    default: ""
+  skip-tests:
+    description: "Ignore test files and fixtures"
+    default: "true"
+  upload-sarif:
+    description: "Upload findings to GitHub code scanning (needs security-events: write)"
+    default: "false"
+  output-dir:
+    description: "Where to write the JSON, CBOM, SARIF and Markdown reports"
+    default: "pqc-inventory-report"
+
+outputs:
+  report-dir:
+    description: "Directory containing the reports"
+    value: ${{ inputs.output-dir }}
+
+runs:
+  using: "composite"
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+
+    - name: Install pqc-inventory
+      shell: bash
+      run: pip install --quiet "${{ github.action_path }}"
+
+    - name: Scan
+      id: scan
+      shell: bash
+      env:
+        PQC_PATH: ${{ inputs.path }}
+        PQC_FAIL_ON: ${{ inputs.fail-on }}
+        PQC_BASELINE: ${{ inputs.baseline }}
+        PQC_SKIP_TESTS: ${{ inputs.skip-tests }}
+        PQC_OUT: ${{ inputs.output-dir }}
+      run: |
+        args=(scan "$PQC_PATH" --output-dir "$PQC_OUT" --fail-on "$PQC_FAIL_ON")
+        [ -n "$PQC_BASELINE" ] && args+=(--baseline "$PQC_BASELINE")
+        [ "$PQC_SKIP_TESTS" = "true" ] && args+=(--skip-tests)
+        set +e
+        pqc-inventory "${args[@]}"
+        code=$?
+        set -e
+        cat "$PQC_OUT/pqc-inventory.md" >> "$GITHUB_STEP_SUMMARY"
+        echo "exit-code=$code" >> "$GITHUB_OUTPUT"
+
+    - name: Upload SARIF
+      if: inputs.upload-sarif == 'true'
+      uses: github/codeql-action/upload-sarif@v3
+      with:
+        sarif_file: ${{ inputs.output-dir }}/pqc-inventory.sarif
+        category: pqc-inventory
+
+    - name: Enforce gate
+      shell: bash
+      run: exit ${{ steps.scan.outputs.exit-code }}
