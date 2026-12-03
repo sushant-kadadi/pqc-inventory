@@ -1,0 +1,69 @@
+{
+  "root": "/home/runner/work/pqc-inventory/pqc-inventory/target",
+  "summary": {
+    "files_scanned": 813,
+    "counts": {
+      "quantum-vulnerable": 0,
+      "cnsa2-gap": 0,
+      "legacy": 0,
+      "quantum-safe": 0,
+      "crypto-library": 4
+    },
+    "algorithms": [],
+    "readiness": null
+  },
+  "findings": [
+    {
+      "rule_id": "dependency",
+      "category": "crypto-library",
+      "severity": "info",
+      "algorithm": "golang.org/x/crypto",
+      "primitive": "other",
+      "path": "compliance/go.mod",
+      "line": 90,
+      "snippet": "golang.org/x/crypto v0.59.0 // indirect",
+      "recommendation": "",
+      "detail": "classical crypto library",
+      "fingerprint": "4b23b948b7d26225"
+    },
+    {
+      "rule_id": "dependency",
+      "category": "crypto-library",
+      "severity": "info",
+      "algorithm": "golang.org/x/crypto",
+      "primitive": "other",
+      "path": "documentation/examples/remote_storage/go.mod",
+      "line": 110,
+      "snippet": "golang.org/x/crypto v0.59.0 // indirect",
+      "recommendation": "",
+      "detail": "classical crypto library",
+      "fingerprint": "e5730061b47c00d0"
+    },
+    {
+      "rule_id": "dependency",
+      "category": "crypto-library",
+      "severity": "info",
+      "algorithm": "golang.org/x/crypto",
+      "primitive": "other",
+      "path": "go.mod",
+      "line": 254,
+      "snippet": "golang.org/x/crypto v0.59.0 // indirect",
+      "recommendation": "",
+      "detail": "classical crypto library",
+      "fingerprint": "ff58fd2cee01a652"
+    },
+    {
+      "rule_id": "dependency",
+      "category": "crypto-library",
+      "severity": "info",
+      "algorithm": "golang.org/x/crypto",
+      "primitive": "other",
+      "path": "internal/tools/go.mod",
+      "line": 92,
+      "snippet": "golang.org/x/crypto v0.59.0 // indirect",
+      "recommendation": "",
+      "detail": "classical crypto library",
+      "fingerprint": "fa5bdb47f7148c5f"
+    }
+  ]
+}
