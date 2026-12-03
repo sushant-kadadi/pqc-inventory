@@ -6,3 +6,5 @@ examples/
 pqc_inventory/certs.py
 pqc_inventory/formats.py
 pqc_inventory/scanner.py
+results/
+benchmarks/

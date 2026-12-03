@@ -185,3 +185,19 @@ def test_cli_output_dir(tmp_path):
         "pqc-inventory.sarif",
         "pqc-inventory.md",
     }
+
+
+def test_real_world_js_and_ssh_patterns(tmp_path):
+    (tmp_path / "jwt.js").write_text(
+        "const PUB_KEY_ALGS = ['RS256', 'RS384'];\n"
+        "await crypto.subtle.decrypt('RSA-OAEP', key, data);\n"
+        "var kp = forge.pki.rsa.generateKeyPair(2048);\n"
+    )
+    (tmp_path / "kex.py").write_text('KEX = ["ecdh-sha2-nistp256", "mlkem768x25519-sha256"]\n')
+    r = scan(tmp_path)
+    assert {(f.path, f.algorithm) for f in r.by_category("quantum-vulnerable")} == {
+        ("jwt.js", "RSA"),
+        ("kex.py", "ECDH"),
+    }
+    assert len([f for f in r.findings if f.path == "jwt.js"]) == 3
+    assert len(r.by_category("quantum-safe")) == 1

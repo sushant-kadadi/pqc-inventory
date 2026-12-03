@@ -1,0 +1,90 @@
+name: PQC readiness snapshot
+
+# Scans the public repos in benchmarks/repos.txt and commits results/README.md.
+# No secrets needed. Runs when the repo list changes, weekly, or on demand.
+on:
+  push:
+    branches: [main]
+    paths: ["benchmarks/repos.txt", "pqc_inventory/**", "scripts/leaderboard.py"]
+  schedule:
+    - cron: "23 15 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: snapshot
+  cancel-in-progress: true
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      repos: ${{ steps.list.outputs.repos }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: list
+        run: echo "repos=$(grep -v '^\s*#' benchmarks/repos.txt | grep -v '^\s*$' | jq -R . | jq -sc .)" >> "$GITHUB_OUTPUT"
+
+  scan:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        repo: ${{ fromJson(needs.plan.outputs.repos) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet .
+      - id: slug
+        run: echo "slug=$(echo '${{ matrix.repo }}' | sed 's|/|__|')" >> "$GITHUB_OUTPUT"
+      - name: Clone ${{ matrix.repo }}
+        run: git clone --depth 1 --quiet "https://github.com/${{ matrix.repo }}.git" target
+      - name: Scan
+        run: |
+          start=$(date +%s)
+          pqc-inventory scan target --skip-tests --output-dir "results/${{ steps.slug.outputs.slug }}"
+          echo "Scan took $(( $(date +%s) - start ))s"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: snapshot-${{ steps.slug.outputs.slug }}
+          path: results/${{ steps.slug.outputs.slug }}
+
+  publish:
+    needs: scan
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          path: downloaded
+          pattern: snapshot-*
+      - name: Build leaderboard
+        run: |
+          mkdir -p results
+          for d in downloaded/snapshot-*; do
+            name="${d#downloaded/snapshot-}"
+            rm -rf "results/$name" && mkdir -p "results/$name"
+            # Keep the readable report and summary JSON; skip the large SARIF/CBOM files.
+            cp "$d/pqc-inventory.md" "$d/pqc-inventory.json" "results/$name/"
+          done
+          python scripts/leaderboard.py results
+          cat results/README.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results
+          git diff --cached --quiet && exit 0
+          git commit -m "Update PQC readiness snapshot"
+          git pull --rebase -q && git push

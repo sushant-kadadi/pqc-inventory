@@ -79,6 +79,7 @@ def _r(p: str, flags: int = 0) -> re.Pattern:
 
 ALG_ALIASES = {
     "rsa": "RSA",
+    "rsa-oaep-256": "RSA",
     "rsa-pss": "RSA",
     "rsa-oaep": "RSA",
     "rsassa-pkcs1-v1_5": "RSA",
@@ -103,9 +104,15 @@ def normalize_algorithm(raw: str) -> str:
         return ALG_ALIASES[low]
     if re.fullmatch(r"(rs|ps)\d{3}|ssh-rsa", low):
         return "RSA"
-    if re.fullmatch(r"es\d{3}|ecdsa-sha2-nistp\d+", low):
+    if re.fullmatch(r"es\d{3}k?|ecdsa-sha2-nistp\d+", low):
         return "ECDSA"
-    if low == "ssh-ed25519":
+    if low.startswith("rsa-sha2-"):
+        return "RSA"
+    if low.startswith("ecdh-sha2-") or low.startswith("curve25519-sha256"):
+        return "ECDH" if low.startswith("ecdh") else "X25519"
+    if low.startswith("diffie-hellman-group"):
+        return "DH"
+    if low in {"ssh-ed25519", "eddsa"}:
         return "EdDSA"
     if low == "ssh-dss":
         return "DSA"
@@ -230,8 +237,27 @@ RULES: list[Rule] = [
         "other",
         QV,
         "high",
-        _r(r"name\s*:\s*['\"](RSA-OAEP|RSA-PSS|RSASSA-PKCS1-v1_5|ECDSA|ECDH|Ed25519|X25519)['\"]"),
+        _r(r"['\"`](RSA-OAEP(?:-256)?|RSA-PSS|RSASSA-PKCS1-v1_5|ECDSA|ECDH|Ed25519|X25519)['\"`]"),
         ("javascript",),
+    ),
+    Rule(
+        "js-forge",
+        "{1}",
+        "other",
+        QV,
+        "high",
+        _r(r"\b(?:forge\.(?:pki\.)?|pki\.)(rsa|ed25519)\b"),
+        ("javascript",),
+    ),
+    Rule(
+        "jwt-alg-literal",
+        "{1}",
+        "signature",
+        QV,
+        "high",
+        _r(r"['\"`]((?:RS|PS|ES)(?:256|384|512)|ES256K|EdDSA)['\"`]"),
+        CODE_LANGS,
+        SIG,
     ),
     Rule(
         "js-jwt-alg",
@@ -251,6 +277,18 @@ RULES: list[Rule] = [
         "medium",
         _r(r"(?:require\(|from\s+)['\"](node-forge|node-rsa|elliptic|tweetnacl)['\"]"),
         ("javascript",),
+    ),
+    Rule(
+        "ssh-alg-literal",
+        "{1}",
+        "other",
+        QV,
+        "medium",
+        _r(
+            r"['\"`](ssh-rsa|rsa-sha2-(?:256|512)|ssh-ed25519|ecdsa-sha2-nistp\d+|ecdh-sha2-nistp\d+|"
+            r"curve25519-sha256|diffie-hellman-group[\w-]+)(?:@[\w.]+)?['\"`]"
+        ),
+        CODE_LANGS,
     ),
     # -- Go --------------------------------------------------------------------
     Rule("go-stdlib", "{1}", "other", QV, "high", _r(r"\"crypto/(rsa|ecdsa|ecdh|ed25519|dsa)\""), ("go",)),

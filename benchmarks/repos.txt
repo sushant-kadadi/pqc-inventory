@@ -1,0 +1,24 @@
+# Public repositories for the PQC readiness snapshot: one owner/repo per line.
+# Infrastructure and security projects across Go, C, Java, Python and JavaScript,
+# plus two post-quantum libraries as a reference point.
+kubernetes/kubernetes
+hashicorp/vault
+traefik/traefik
+caddyserver/caddy
+nginx/nginx
+apache/httpd
+openssh/openssh-portable
+curl/curl
+grafana/grafana
+prometheus/prometheus
+argoproj/argo-cd
+sigstore/cosign
+cert-manager/cert-manager
+istio/istio
+envoyproxy/envoy
+keycloak/keycloak
+go-gitea/gitea
+django/django
+minio/minio
+cloudflare/circl
+open-quantum-safe/liboqs
