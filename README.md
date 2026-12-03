@@ -18,6 +18,11 @@ Quantum-vulnerable: 18 · CNSA 2.0 gaps: 1 · Legacy: 3 · Quantum-safe: 2 · PQ
 ```
 <sub>Illustrative output. See [`examples/sample-report.md`](examples/sample-report.md) for a real report generated from the test fixtures.</sub>
 
+## Ecosystem snapshot
+
+How far along are popular open-source projects? [**See the PQC readiness snapshot →**](results/README.md)
+It covers 21 projects, including Kubernetes, Vault, OpenSSH, curl, Envoy and Keycloak, and is refreshed weekly by a [GitHub Actions workflow](.github/workflows/snapshot.yml). Kubernetes (10,000+ files) scans in about 30 seconds.
+
 ## What it finds
 
 | Category | Examples | Why it matters |
