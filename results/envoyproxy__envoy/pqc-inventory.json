@@ -10,10 +10,10 @@
       "crypto-library": 14
     },
     "algorithms": [
-      "",
       "ECDSA",
       "EdDSA",
-      "RSA"
+      "RSA",
+      "X25519"
     ],
     "readiness": 0.103
   },
@@ -126,7 +126,7 @@
       "rule_id": "c-openssl-kex",
       "category": "quantum-vulnerable",
       "severity": "high",
-      "algorithm": "",
+      "algorithm": "X25519",
       "primitive": "key-agree",
       "path": "compat/openssl/source/EVP_PKEY_id.cc",
       "line": 29,
@@ -3194,7 +3194,7 @@
       "rule_id": "pqc-algorithm",
       "category": "quantum-safe",
       "severity": "info",
-      "algorithm": "KYBER",
+      "algorithm": "Kyber (pre-standard ML-KEM)",
       "primitive": "kem",
       "path": "tools/spelling/spelling_dictionary.txt",
       "line": 1854,

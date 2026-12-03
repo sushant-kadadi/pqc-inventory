@@ -2,7 +2,7 @@
 
 **Files scanned:** 775 · **Quantum-vulnerable:** 8 · **CNSA 2.0 gaps:** 42 · **Legacy:** 2 · **Quantum-safe:** 2 · **PQC readiness:** 20%
 
-**Quantum-vulnerable algorithms in use:** , ECDSA, EdDSA, RSA
+**Quantum-vulnerable algorithms in use:** DH, ECDSA, EdDSA, RSA
 
 ## Migration priorities
 
@@ -12,9 +12,9 @@
 | ECDSA (signature) | Quantum-vulnerable | 3 | ML-DSA-87 (LMS/XMSS for firmware signing) |
 | EdDSA (signature) | Quantum-vulnerable | 2 | ML-DSA-87 (LMS/XMSS for firmware signing) |
 | RSA (pke) | Quantum-vulnerable | 2 | ML-KEM-1024 for key establishment, ML-DSA-87 for signatures |
-|  (key-agree) | Quantum-vulnerable | 1 | ML-KEM-1024 (hybrid X25519MLKEM768 in TLS now) |
 | 3DES (block-cipher) | Legacy / already weak | 1 | AES-256 (AES-256-GCM) |
 | DES (block-cipher) | Legacy / already weak | 1 | AES-256 (AES-256-GCM) |
+| DH (key-agree) | Quantum-vulnerable | 1 | ML-KEM-1024 (hybrid X25519MLKEM768 in TLS now) |
 
 ## Findings (52 occurrences in 5 files)
 
@@ -22,7 +22,7 @@
 |---|---|---|---|
 | high | `lib/curl_ed25519.c:60` | EdDSA | `pkey = EVP_PKEY_new_raw_private_key(EVP_PKEY_ED25519, NULL, key, keylen);` |
 | high | `lib/vtls/openssl.c:487` | RSA (+1 more in file) | `case EVP_PKEY_RSA:` |
-| high | `lib/vtls/openssl.c:497` |  | `case EVP_PKEY_DH:` |
+| high | `lib/vtls/openssl.c:497` | DH | `case EVP_PKEY_DH:` |
 | medium | `lib/vssh/libssh2.c:638` | EdDSA | `static const char hostkey_method_ssh_ed25519[] = "ssh-ed25519";` |
 | medium | `lib/vssh/libssh2.c:639` | ECDSA (+2 more in file) | `static const char hostkey_method_ssh_ecdsa_521[] = "ecdsa-sha2-nistp521";` |
 | low | `lib/vtls/cipher_suite.c:57` | 3DES | `"3DES" "\0"` |

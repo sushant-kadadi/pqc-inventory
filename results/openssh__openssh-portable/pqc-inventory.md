@@ -2,7 +2,7 @@
 
 **Files scanned:** 652 · **Quantum-vulnerable:** 203 · **CNSA 2.0 gaps:** 15 · **Legacy:** 9 · **Quantum-safe:** 115 · **PQC readiness:** 36%
 
-**Quantum-vulnerable algorithms in use:** , DH, ECDH, ECDSA, EdDSA, RSA, X25519
+**Quantum-vulnerable algorithms in use:** DH, ECDH, ECDSA, EdDSA, RSA, X25519
 
 ## Migration priorities
 
@@ -14,10 +14,9 @@
 | EdDSA (signature) | Quantum-vulnerable | 16 | ML-DSA-87 (LMS/XMSS for firmware signing) |
 | AES-128 (block-cipher) | CNSA 2.0 gap | 15 | AES-256 (AES-256-GCM) |
 | X25519 (key-agree) | Quantum-vulnerable | 13 | ML-KEM-1024 (hybrid X25519MLKEM768 in TLS now) |
-| ECDH (key-agree) | Quantum-vulnerable | 9 | ML-KEM-1024 (hybrid X25519MLKEM768 in TLS now) |
+| ECDH (key-agree) | Quantum-vulnerable | 10 | ML-KEM-1024 (hybrid X25519MLKEM768 in TLS now) |
 | BLOWFISH (block-cipher) | Legacy / already weak | 6 | AES-256 (AES-256-GCM) |
 | RSA (signature) | Quantum-vulnerable | 5 | ML-DSA-87 (LMS/XMSS for firmware signing) |
-|  (key-agree) | Quantum-vulnerable | 1 | ML-KEM-1024 (hybrid X25519MLKEM768 in TLS now) |
 | 3DES (block-cipher) | Legacy / already weak | 1 | AES-256 (AES-256-GCM) |
 | DES (block-cipher) | Legacy / already weak | 1 | AES-256 (AES-256-GCM) |
 | SHA-1 (hash) | Legacy / already weak | 1 | SHA-384 or SHA-512 |
@@ -30,7 +29,7 @@
 | high | `ed25519-openssl.c:53` | EdDSA (+3 more in file) | `if ((ctx = EVP_PKEY_CTX_new_id(EVP_PKEY_ED25519, NULL)) == NULL) {` |
 | high | `kex-names.c:65` | ECDSA (+3 more in file) | `NID_X9_62_prime256v1, SSH_DIGEST_SHA256, KEX_NOT_PQ },` |
 | high | `kexecdh.c:53` | ECDSA (+1 more in file) | `if ((client_key = EC_KEY_new_by_curve_name(kex->ec_nid)) == NULL) {` |
-| high | `kexecdh.c:173` |  | `if (ECDH_compute_key(kbuf, klen, dh_pub, key, NULL) != (int)klen) {` |
+| high | `kexecdh.c:173` | ECDH | `if (ECDH_compute_key(kbuf, klen, dh_pub, key, NULL) != (int)klen) {` |
 | high | `kexmlkem768ecdh.c:69` | ECDSA (+1 more in file) | `if ((client_key = EC_KEY_new_by_curve_name(kex->ec_nid)) == NULL) {` |
 | high | `regress/misc/sk-dummy/sk-dummy.c:106` | ECDSA (+4 more in file) | `if ((key = EC_KEY_new_by_curve_name(NID_X9_62_prime256v1)) == NULL) {` |
 | high | `regress/misc/ssh-verify-attestation/ssh-verify-attestation.c:148` | ECDSA (+4 more in file) | `(g = EC_GROUP_new_by_curve_name(NID_X9_62_prime256v1)) == NULL \|\|` |
@@ -82,12 +81,12 @@ _…and 35 more locations. See the CBOM or SARIF output._
 ## Already quantum-safe
 
 - `crypto_api.h:83`: ML-KEM-768
-- `crypto_api.h:91`: MLKEM768
+- `crypto_api.h:91`: ML-KEM-768
 - `crypto_api.h:112`: ML-DSA-44
 - `crypto_api.h:136`: ML-DSA-65
 - `crypto_api.h:162`: ML-DSA-87
-- `crypto_api.h:186`: MLDSA44
-- `defines.h:999`: ML-KEM768
+- `crypto_api.h:186`: ML-DSA-44
+- `defines.h:999`: ML-KEM-768
 - `kex.h:58`: sntrup761x25519-sha512
 - `kex.h:59`: sntrup761x25519-sha512
 - `kex.h:60`: mlkem768x25519-sha256

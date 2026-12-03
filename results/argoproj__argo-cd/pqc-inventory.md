@@ -53,7 +53,7 @@
 ## Already quantum-safe
 
 - `docs/operator-manual/argocd-cm.yaml:77`: X25519MLKEM768
-- `util/tls/tls.go:196`: SECP256R1MLKEM768
+- `util/tls/tls.go:196`: SecP256r1MLKEM768
 - `util/tls/tls.go:209`: ML-KEM
 - `util/tls/tls.go:210`: X25519MLKEM768
 

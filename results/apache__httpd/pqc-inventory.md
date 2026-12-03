@@ -2,7 +2,7 @@
 
 **Files scanned:** 1230 · **Quantum-vulnerable:** 17 · **CNSA 2.0 gaps:** 48 · **Legacy:** 60 · **Quantum-safe:** 0 · **PQC readiness:** 0%
 
-**Quantum-vulnerable algorithms in use:** , DH, ECDSA, RSA
+**Quantum-vulnerable algorithms in use:** DH, ECDSA, RSA, X25519, X448
 
 ## Migration priorities
 
@@ -13,12 +13,13 @@
 | RC4 (block-cipher) | Legacy / already weak | 19 | AES-256 (AES-256-GCM) |
 | ECDSA (signature) | Quantum-vulnerable | 9 | ML-DSA-87 (LMS/XMSS for firmware signing) |
 | 3DES (block-cipher) | Legacy / already weak | 7 | AES-256 (AES-256-GCM) |
-|  (key-agree) | Quantum-vulnerable | 3 | ML-KEM-1024 (hybrid X25519MLKEM768 in TLS now) |
 | RSA (pke) | Quantum-vulnerable | 3 | ML-KEM-1024 for key establishment, ML-DSA-87 for signatures |
+| DH (key-agree) | Quantum-vulnerable | 2 | ML-KEM-1024 (hybrid X25519MLKEM768 in TLS now) |
 | MD5 (hash) | Legacy / already weak | 2 | SHA-384 or SHA-512 |
-| DH (key-agree) | Quantum-vulnerable | 1 | ML-KEM-1024 (hybrid X25519MLKEM768 in TLS now) |
 | RSA (signature) | Quantum-vulnerable | 1 | ML-DSA-87 (LMS/XMSS for firmware signing) |
 | SHA-1 (hash) | Legacy / already weak | 1 | SHA-384 or SHA-512 |
+| X25519 (key-agree) | Quantum-vulnerable | 1 | ML-KEM-1024 (hybrid X25519MLKEM768 in TLS now) |
+| X448 (key-agree) | Quantum-vulnerable | 1 | ML-KEM-1024 (hybrid X25519MLKEM768 in TLS now) |
 
 ## Findings (125 occurrences in 9 files)
 
@@ -26,13 +27,14 @@
 |---|---|---|---|
 | high | `modules/md/md_crypt.c:840` | RSA | `ctx = EVP_PKEY_CTX_new_id(EVP_PKEY_RSA, NULL);` |
 | high | `modules/md/md_crypt.c:900` | ECDSA (+5 more in file) | `#ifdef NID_secp384r1` |
-| high | `modules/md/md_crypt.c:941` |  (+1 more in file) | `if (NULL == (ctx = EVP_PKEY_CTX_new_id(EVP_PKEY_X25519, NULL))` |
+| high | `modules/md/md_crypt.c:941` | X25519 | `if (NULL == (ctx = EVP_PKEY_CTX_new_id(EVP_PKEY_X25519, NULL))` |
+| high | `modules/md/md_crypt.c:955` | X448 | `if (NULL == (ctx = EVP_PKEY_CTX_new_id(EVP_PKEY_X448, NULL))` |
 | high | `modules/md/md_jws.c:53` | RSA | `md_json_sets("RS256", jprotected, "alg", NULL);` |
 | high | `modules/ssl/ssl_engine_init.c:109` | DH | `DH *dh = DH_new();` |
 | high | `modules/ssl/ssl_engine_init.c:2447` | ECDSA (+1 more in file) | `EC_KEY *eckey = EC_KEY_new_by_curve_name(curve_nid);` |
 | high | `modules/ssl/ssl_engine_kernel.c:1608` | RSA | `if ((type == EVP_PKEY_RSA) \|\| (type == EVP_PKEY_DSA)) {` |
 | high | `support/ab.c:901` | RSA | `case EVP_PKEY_RSA:` |
-| high | `support/ab.c:905` |  | `case EVP_PKEY_DH:` |
+| high | `support/ab.c:905` | DH | `case EVP_PKEY_DH:` |
 | high | `support/ab.c:910` | ECDSA | `case EVP_PKEY_EC: {` |
 | low | `modules/http2/h2_protocol.c:118` | DES (+28 more in file) | `/* DES/3DES ciphers */` |
 | low | `modules/http2/h2_protocol.c:119` | 3DES (+6 more in file) | `"PSK-3DES-EDE-CBC-SHA",             /* TLS_PSK_WITH_3DES_EDE_CBC_SHA */` |

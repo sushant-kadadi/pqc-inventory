@@ -33,25 +33,25 @@
 ## Already quantum-safe
 
 - `deploy/charts/cert-manager/templates/crd-cert-manager.io_certificaterequests.yaml:173`: ML-DSA
-- `deploy/charts/cert-manager/templates/crd-cert-manager.io_certificates.yaml:430`: MLDSA
-- `deploy/charts/cert-manager/templates/crd-cert-manager.io_certificates.yaml:435`: MLDSA
-- `deploy/charts/cert-manager/templates/crd-cert-manager.io_certificates.yaml:441`: MLDSA
-- `deploy/charts/cert-manager/templates/crd-cert-manager.io_certificates.yaml:451`: MLDSA
-- `deploy/charts/cert-manager/templates/crd-cert-manager.io_certificates.yaml:476`: MLDSA
-- `deploy/charts/cert-manager/templates/crd-cert-manager.io_certificates.yaml:483`: MLDSA
+- `deploy/charts/cert-manager/templates/crd-cert-manager.io_certificates.yaml:430`: ML-DSA
+- `deploy/charts/cert-manager/templates/crd-cert-manager.io_certificates.yaml:435`: ML-DSA
+- `deploy/charts/cert-manager/templates/crd-cert-manager.io_certificates.yaml:441`: ML-DSA
+- `deploy/charts/cert-manager/templates/crd-cert-manager.io_certificates.yaml:451`: ML-DSA
+- `deploy/charts/cert-manager/templates/crd-cert-manager.io_certificates.yaml:476`: ML-DSA
+- `deploy/charts/cert-manager/templates/crd-cert-manager.io_certificates.yaml:483`: ML-DSA
 - `deploy/charts/cert-manager/templates/crd-cert-manager.io_certificates.yaml:484`: ML-DSA-44
-- `deploy/charts/cert-manager/templates/crd-cert-manager.io_certificates.yaml:617`: MLDSA
-- `deploy/charts/cert-manager/templates/crd-cert-manager.io_certificates.yaml:696`: MLDSA
+- `deploy/charts/cert-manager/templates/crd-cert-manager.io_certificates.yaml:617`: ML-DSA
+- `deploy/charts/cert-manager/templates/crd-cert-manager.io_certificates.yaml:696`: ML-DSA
 - `deploy/crds/cert-manager.io_certificaterequests.yaml:172`: ML-DSA
-- `deploy/crds/cert-manager.io_certificates.yaml:437`: MLDSA
-- `deploy/crds/cert-manager.io_certificates.yaml:442`: MLDSA
-- `deploy/crds/cert-manager.io_certificates.yaml:448`: MLDSA
-- `deploy/crds/cert-manager.io_certificates.yaml:458`: MLDSA
-- `deploy/crds/cert-manager.io_certificates.yaml:483`: MLDSA
-- `deploy/crds/cert-manager.io_certificates.yaml:490`: MLDSA
+- `deploy/crds/cert-manager.io_certificates.yaml:437`: ML-DSA
+- `deploy/crds/cert-manager.io_certificates.yaml:442`: ML-DSA
+- `deploy/crds/cert-manager.io_certificates.yaml:448`: ML-DSA
+- `deploy/crds/cert-manager.io_certificates.yaml:458`: ML-DSA
+- `deploy/crds/cert-manager.io_certificates.yaml:483`: ML-DSA
+- `deploy/crds/cert-manager.io_certificates.yaml:490`: ML-DSA
 - `deploy/crds/cert-manager.io_certificates.yaml:491`: ML-DSA-44
-- `deploy/crds/cert-manager.io_certificates.yaml:628`: MLDSA
-- `deploy/crds/cert-manager.io_certificates.yaml:707`: MLDSA
+- `deploy/crds/cert-manager.io_certificates.yaml:628`: ML-DSA
+- `deploy/crds/cert-manager.io_certificates.yaml:707`: ML-DSA
 
 ## Crypto libraries in dependencies
 

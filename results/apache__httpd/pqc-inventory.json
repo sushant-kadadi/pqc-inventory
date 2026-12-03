@@ -10,10 +10,11 @@
       "crypto-library": 0
     },
     "algorithms": [
-      "",
       "DH",
       "ECDSA",
-      "RSA"
+      "RSA",
+      "X25519",
+      "X448"
     ],
     "readiness": 0.0
   },
@@ -87,7 +88,7 @@
       "rule_id": "c-openssl-kex",
       "category": "quantum-vulnerable",
       "severity": "high",
-      "algorithm": "",
+      "algorithm": "X25519",
       "primitive": "key-agree",
       "path": "modules/md/md_crypt.c",
       "line": 941,
@@ -100,7 +101,7 @@
       "rule_id": "c-openssl-kex",
       "category": "quantum-vulnerable",
       "severity": "high",
-      "algorithm": "",
+      "algorithm": "X448",
       "primitive": "key-agree",
       "path": "modules/md/md_crypt.c",
       "line": 955,
@@ -217,7 +218,7 @@
       "rule_id": "c-openssl-kex",
       "category": "quantum-vulnerable",
       "severity": "high",
-      "algorithm": "",
+      "algorithm": "DH",
       "primitive": "key-agree",
       "path": "support/ab.c",
       "line": 905,

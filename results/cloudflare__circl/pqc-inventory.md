@@ -44,23 +44,23 @@
 - `hpke/algs.go:42`: ML-KEM-768
 - `kem/hybrid/hybrid.go:61`: ML-KEM-768
 - `kem/hybrid/hybrid.go:63`: X25519MLKEM768
-- `kem/hybrid/hybrid.go:72`: KYBER512
-- `kem/hybrid/hybrid.go:78`: KYBER768
-- `kem/hybrid/hybrid.go:84`: KYBER768
-- `kem/hybrid/hybrid.go:90`: KYBER1024
+- `kem/hybrid/hybrid.go:72`: Kyber (pre-standard ML-KEM)
+- `kem/hybrid/hybrid.go:78`: Kyber (pre-standard ML-KEM)
+- `kem/hybrid/hybrid.go:84`: Kyber (pre-standard ML-KEM)
+- `kem/hybrid/hybrid.go:90`: Kyber (pre-standard ML-KEM)
 - `kem/hybrid/hybrid.go:96`: X25519MLKEM768
-- `kem/kyber/doc.go:3`: KYBER
-- `kem/kyber/doc.go:9`: KYBER
+- `kem/kyber/doc.go:3`: Kyber (pre-standard ML-KEM)
+- `kem/kyber/doc.go:9`: Kyber (pre-standard ML-KEM)
 - `kem/kyber/gen.go:30`: ML-KEM
-- `kem/kyber/gen.go:53`: KYBER512
-- `kem/kyber/gen.go:54`: KYBER768
-- `kem/kyber/gen.go:55`: KYBER1024
+- `kem/kyber/gen.go:53`: Kyber (pre-standard ML-KEM)
+- `kem/kyber/gen.go:54`: Kyber (pre-standard ML-KEM)
+- `kem/kyber/gen.go:55`: Kyber (pre-standard ML-KEM)
 - `kem/kyber/gen.go:56`: ML-KEM-512
 - `kem/kyber/gen.go:57`: ML-KEM-768
 - `kem/kyber/gen.go:58`: ML-KEM-1024
-- `kem/kyber/kyber1024/kyber.go:4`: KYBER1024
-- `kem/kyber/kyber1024/kyber.go:41`: KYBER1024
-- `kem/kyber/kyber1024/kyber.go:48`: KYBER1024
+- `kem/kyber/kyber1024/kyber.go:4`: Kyber (pre-standard ML-KEM)
+- `kem/kyber/kyber1024/kyber.go:41`: Kyber (pre-standard ML-KEM)
+- `kem/kyber/kyber1024/kyber.go:48`: Kyber (pre-standard ML-KEM)
 
 ## Crypto libraries in dependencies
 

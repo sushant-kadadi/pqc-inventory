@@ -78,22 +78,22 @@ _…and 24 more locations. See the CBOM or SARIF output._
 - `.github/scripts/run-fips-ut.sh:13`: X25519MLKEM768
 - `common/src/main/java/org/keycloak/common/Profile.java:97`: ML-DSA
 - `common/src/main/java/org/keycloak/common/Profile.java:117`: ML-DSA
-- `core/src/main/java/org/keycloak/crypto/Algorithm.java:58`: ML_DSA_44
-- `core/src/main/java/org/keycloak/crypto/Algorithm.java:59`: ML_DSA_65
-- `core/src/main/java/org/keycloak/crypto/Algorithm.java:60`: ML_DSA_87
-- `core/src/main/java/org/keycloak/jose/jwk/AKPUtils.java:21`: ML_DSA_44
-- `core/src/main/java/org/keycloak/jose/jwk/AKPUtils.java:22`: ML_DSA_65
-- `core/src/main/java/org/keycloak/jose/jwk/AKPUtils.java:23`: ML_DSA_87
-- `core/src/main/java/org/keycloak/jose/jws/AlgorithmType.java:31`: MLDSA
-- `crypto/default/src/main/java/org/keycloak/crypto/def/BCCertificateUtilsProvider.java:213`: ML_DSA_44
-- `crypto/default/src/main/java/org/keycloak/crypto/def/BCCertificateUtilsProvider.java:214`: ML_DSA_65
-- `crypto/default/src/main/java/org/keycloak/crypto/def/BCCertificateUtilsProvider.java:215`: ML_DSA_87
-- `services/src/main/java/org/keycloak/crypto/WebAuthnSignatureAlgorithms.java:23`: ML_DSA_44
-- `services/src/main/java/org/keycloak/crypto/WebAuthnSignatureAlgorithms.java:24`: ML_DSA_65
-- `services/src/main/java/org/keycloak/crypto/WebAuthnSignatureAlgorithms.java:25`: ML_DSA_87
+- `core/src/main/java/org/keycloak/crypto/Algorithm.java:58`: ML-DSA-44
+- `core/src/main/java/org/keycloak/crypto/Algorithm.java:59`: ML-DSA-65
+- `core/src/main/java/org/keycloak/crypto/Algorithm.java:60`: ML-DSA-87
+- `core/src/main/java/org/keycloak/jose/jwk/AKPUtils.java:21`: ML-DSA-44
+- `core/src/main/java/org/keycloak/jose/jwk/AKPUtils.java:22`: ML-DSA-65
+- `core/src/main/java/org/keycloak/jose/jwk/AKPUtils.java:23`: ML-DSA-87
+- `core/src/main/java/org/keycloak/jose/jws/AlgorithmType.java:31`: ML-DSA
+- `crypto/default/src/main/java/org/keycloak/crypto/def/BCCertificateUtilsProvider.java:213`: ML-DSA-44
+- `crypto/default/src/main/java/org/keycloak/crypto/def/BCCertificateUtilsProvider.java:214`: ML-DSA-65
+- `crypto/default/src/main/java/org/keycloak/crypto/def/BCCertificateUtilsProvider.java:215`: ML-DSA-87
+- `services/src/main/java/org/keycloak/crypto/WebAuthnSignatureAlgorithms.java:23`: ML-DSA-44
+- `services/src/main/java/org/keycloak/crypto/WebAuthnSignatureAlgorithms.java:24`: ML-DSA-65
+- `services/src/main/java/org/keycloak/crypto/WebAuthnSignatureAlgorithms.java:25`: ML-DSA-87
 - `services/src/main/java/org/keycloak/keys/GeneratedMlDsaKeyProviderFactory.java:32`: ML-DSA
-- `services/src/main/java/org/keycloak/keys/GeneratedMlDsaKeyProviderFactory.java:34`: ML_DSA_65
-- `services/src/main/java/org/keycloak/keys/GeneratedMlDsaKeyProviderFactory.java:37`: ML_DSA_44
+- `services/src/main/java/org/keycloak/keys/GeneratedMlDsaKeyProviderFactory.java:34`: ML-DSA-65
+- `services/src/main/java/org/keycloak/keys/GeneratedMlDsaKeyProviderFactory.java:37`: ML-DSA-44
 
 ## Crypto libraries in dependencies
 

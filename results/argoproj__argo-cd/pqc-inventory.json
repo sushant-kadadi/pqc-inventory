@@ -2169,7 +2169,7 @@
       "rule_id": "pqc-algorithm",
       "category": "quantum-safe",
       "severity": "info",
-      "algorithm": "SECP256R1MLKEM768",
+      "algorithm": "SecP256r1MLKEM768",
       "primitive": "kem",
       "path": "util/tls/tls.go",
       "line": 196,

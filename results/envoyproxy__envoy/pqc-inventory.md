@@ -2,7 +2,7 @@
 
 **Files scanned:** 6925 · **Quantum-vulnerable:** 96 · **CNSA 2.0 gaps:** 57 · **Legacy:** 69 · **Quantum-safe:** 11 · **PQC readiness:** 10%
 
-**Quantum-vulnerable algorithms in use:** , ECDSA, EdDSA, RSA
+**Quantum-vulnerable algorithms in use:** ECDSA, EdDSA, RSA, X25519
 
 ## Migration priorities
 
@@ -18,7 +18,7 @@
 | 3DES (block-cipher) | Legacy / already weak | 5 | AES-256 (AES-256-GCM) |
 | SHA-1 (hash) | Legacy / already weak | 3 | SHA-384 or SHA-512 |
 | MD5 (hash) | Legacy / already weak | 2 | SHA-384 or SHA-512 |
-|  (key-agree) | Quantum-vulnerable | 1 | ML-KEM-1024 (hybrid X25519MLKEM768 in TLS now) |
+| X25519 (key-agree) | Quantum-vulnerable | 1 | ML-KEM-1024 (hybrid X25519MLKEM768 in TLS now) |
 
 ## Findings (222 occurrences in 36 files)
 
@@ -30,7 +30,7 @@
 | high | `compat/openssl/source/EVP_PKEY_id.cc:17` | ECDSA | `return EVP_PKEY_EC;` |
 | high | `compat/openssl/source/EVP_PKEY_id.cc:19` | EdDSA | `return EVP_PKEY_ED25519;` |
 | high | `compat/openssl/source/EVP_PKEY_id.cc:25` | RSA (+1 more in file) | `return EVP_PKEY_RSA;` |
-| high | `compat/openssl/source/EVP_PKEY_id.cc:29` |  | `return EVP_PKEY_X25519;` |
+| high | `compat/openssl/source/EVP_PKEY_id.cc:29` | X25519 | `return EVP_PKEY_X25519;` |
 | high | `compat/openssl/source/RSA_encrypt.cc:6` | RSA | `* https://www.openssl.org/docs/man3.0/man3/RSA_public_encrypt.html` |
 | high | `compat/openssl/source/RSA_generate_key_ex.cc:6` | RSA (+1 more in file) | `* https://www.openssl.org/docs/man3.0/man3/RSA_generate_key_ex.html` |
 | high | `compat/openssl/source/SSL_CTX_set_compliance_policy.cc:21` | ECDSA | `static const int kGroups[] = {NID_secp384r1};` |
@@ -87,7 +87,7 @@ _…and 8 more locations. See the CBOM or SARIF output._
 - `source/common/tls/context_config_impl.cc:388`: X25519MLKEM768
 - `source/common/tls/server_context_config_impl.cc:105`: X25519MLKEM768
 - `source/common/tls/server_context_config_impl.cc:112`: X25519MLKEM768
-- `tools/spelling/spelling_dictionary.txt:1854`: KYBER
+- `tools/spelling/spelling_dictionary.txt:1854`: Kyber (pre-standard ML-KEM)
 - `tools/spelling/spelling_dictionary.txt:1855`: ML-KEM
 - `tools/spelling/spelling_dictionary.txt:1858`: X25519MLKEM768
 

@@ -96,7 +96,7 @@ _…and 98 more locations. See the CBOM or SARIF output._
 - `builtin/logical/pki/export_crypto.go:307`: ML-KEM
 - `builtin/logical/pki/export_crypto.go:311`: ML-KEM-768
 - `builtin/logical/pki/export_crypto.go:314`: ML-KEM-768
-- `builtin/logical/pki/export_crypto.go:323`: MLKEM768
+- `builtin/logical/pki/export_crypto.go:323`: ML-KEM-768
 - `builtin/logical/pki/export_crypto.go:329`: ML-KEM-1024
 
 ## Crypto libraries in dependencies

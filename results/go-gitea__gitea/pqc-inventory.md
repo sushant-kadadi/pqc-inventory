@@ -45,9 +45,9 @@
 
 ## Already quantum-safe
 
-- `cmd/web_https.go:39`: MLKEM1024
+- `cmd/web_https.go:39`: ML-KEM-1024
 - `cmd/web_https.go:40`: X25519MLKEM768
-- `cmd/web_https.go:41`: SECP256R1MLKEM768
+- `cmd/web_https.go:41`: SecP256r1MLKEM768
 
 ## Crypto libraries in dependencies
 

@@ -71,8 +71,8 @@
 
 - `pkg/tls/certificate.go:46`: X25519MLKEM768
 - `pkg/tls/certificate.go:47`: X25519MLKEM768
-- `pkg/tls/certificate.go:49`: SECP256R1MLKEM768
-- `pkg/tls/certificate.go:50`: SECP256R1MLKEM768
+- `pkg/tls/certificate.go:49`: SecP256r1MLKEM768
+- `pkg/tls/certificate.go:50`: SecP256r1MLKEM768
 
 ## Crypto libraries in dependencies
 

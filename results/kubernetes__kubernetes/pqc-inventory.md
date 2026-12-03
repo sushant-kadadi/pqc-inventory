@@ -59,10 +59,10 @@
 
 ## Already quantum-safe
 
-- `api/openapi-spec/v3/apis__apps__v1_openapi.json:3565`: MLDSA44
-- `api/openapi-spec/v3/apis__batch__v1_openapi.json:2780`: MLDSA44
+- `api/openapi-spec/v3/apis__apps__v1_openapi.json:3565`: ML-DSA-44
+- `api/openapi-spec/v3/apis__batch__v1_openapi.json:2780`: ML-DSA-44
 - `api/openapi-spec/v3/apis__certificates.k8s.io__v1_openapi.json:179`: ML-DSA
-- `api/openapi-spec/v3/apis__certificates.k8s.io__v1_openapi.json:456`: MLDSA44
+- `api/openapi-spec/v3/apis__certificates.k8s.io__v1_openapi.json:456`: ML-DSA-44
 - `cmd/kube-controller-manager/app/options/csrsigningcontroller.go:39`: ML-DSA
 - `cmd/kube-controller-manager/app/options/csrsigningcontroller.go:41`: ML-DSA
 - `cmd/kube-controller-manager/app/options/csrsigningcontroller.go:43`: ML-DSA

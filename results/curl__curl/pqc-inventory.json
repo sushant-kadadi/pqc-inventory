@@ -10,7 +10,7 @@
       "crypto-library": 0
     },
     "algorithms": [
-      "",
+      "DH",
       "ECDSA",
       "EdDSA",
       "RSA"
@@ -48,7 +48,7 @@
       "rule_id": "c-openssl-kex",
       "category": "quantum-vulnerable",
       "severity": "high",
-      "algorithm": "",
+      "algorithm": "DH",
       "primitive": "key-agree",
       "path": "lib/vtls/openssl.c",
       "line": 497,
