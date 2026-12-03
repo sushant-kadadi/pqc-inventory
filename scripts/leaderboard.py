@@ -24,16 +24,21 @@ def load(results: Path) -> list[dict]:
                 "vulnerable": len(vulnerable),
                 "vulnerable_files": len({f["path"] for f in vulnerable}),
                 "safe": len(safe),
+                "safe_files": len({f["path"] for f in safe}),
                 "readiness": s["readiness"],
                 "algorithms": s["algorithms"],
                 "pqc_algorithms": sorted({f["algorithm"] for f in safe}),
             }
         )
-    return sorted(rows, key=lambda r: (-(r["readiness"] or 0), r["vulnerable_files"]))
+    return sorted(rows, key=lambda r: (-r["safe_files"], -len(r["pqc_algorithms"]), r["repo"]))
 
 
-def pct(v):
-    return "n/a" if v is None else f"{v * 100:.0f}%"
+def status(r: dict) -> str:
+    if r["safe_files"]:
+        return "🟢 PQC in progress"
+    if r["vulnerable"]:
+        return "⚪ Not started"
+    return "– No public-key crypto found"
 
 
 def render(rows: list[dict], run_date: str) -> str:
@@ -43,31 +48,34 @@ def render(rows: list[dict], run_date: str) -> str:
         f"_Scanned {run_date} with [pqc-inventory](https://github.com/sushant-kadadi/pqc-inventory) "
         "(default branch, tests excluded)._",
         "",
-        "**How to read this.** *PQC readiness* is the share of public-key crypto references that are "
-        "already post-quantum (ML-KEM, ML-DSA, hybrids). It reflects what's visible in source, not how "
-        "secure a project is: protocol implementations like SSH or TLS servers naturally reference "
-        "classical algorithms because they must support them, and many are actively adding "
-        "post-quantum options. Treat this as a snapshot of where the ecosystem is, not a ranking of "
-        "quality.",
+        "**How to read this.** This shows where post-quantum cryptography already appears in each "
+        "project's source and where classical public-key crypto (RSA, ECDSA, ECDH, EdDSA) is still "
+        "referenced. It is a snapshot of the ecosystem's progress, not a security ranking: TLS and SSH "
+        "implementations must reference classical algorithms to stay compatible, and seeing them is "
+        "expected even in projects that lead on post-quantum support.",
         "",
-        "| Project | PQC readiness | Post-quantum algorithms seen | Quantum-vulnerable refs "
-        "(files) | Classical algorithms | Report |",
+        "| Project | Status | Post-quantum algorithms seen (files) | Classical public-key refs (files) "
+        "| Classical algorithms | Report |",
         "|---|---|---|---|---|---|",
     ]
     for r in rows:
         pq = ", ".join(r["pqc_algorithms"][:4]) or "none"
-        algs = ", ".join(r["algorithms"][:6]) or "none"
+        more = f" +{len(r['pqc_algorithms']) - 4}" if len(r["pqc_algorithms"]) > 4 else ""
+        pq_cell = f"{pq}{more} ({r['safe_files']})" if r["safe_files"] else "none"
+        algs = ", ".join(a for a in r["algorithms"][:6] if a) or "none"
         link = f"[details]({r['slug']}/pqc-inventory.md)"
         lines.append(
-            f"| [{r['repo']}](https://github.com/{r['repo']}) | {pct(r['readiness'])} | {pq} | "
+            f"| [{r['repo']}](https://github.com/{r['repo']}) | {status(r)} | {pq_cell} | "
             f"{r['vulnerable']} ({r['vulnerable_files']}) | {algs} | {link} |"
         )
-    started = sum(1 for r in rows if r["safe"])
+    started = sum(1 for r in rows if r["safe_files"])
+    with_crypto = sum(1 for r in rows if r["safe_files"] or r["vulnerable"])
     lines += [
         "",
-        f"**{started} of {len(rows)} projects** already reference post-quantum algorithms.",
+        f"**{started} of {with_crypto} projects** that use public-key crypto already reference "
+        "post-quantum algorithms.",
         "",
-        "Found something wrong? Detection is pattern-based; please "
+        "Detection is pattern-based. If something looks wrong, please "
         "[open an issue](https://github.com/sushant-kadadi/pqc-inventory/issues).",
         "",
     ]

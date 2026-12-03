@@ -69,7 +69,9 @@ class Rule:
     def algorithm_for(self, match: re.Match) -> str:
         if self.algorithm.startswith("{") and self.algorithm.endswith("}"):
             group = int(self.algorithm[1:-1])
-            return normalize_algorithm(match.group(group) or "")
+            # Alternations may capture in a different group; fall back to the first non-empty one.
+            raw = match.group(group) or next((g for g in match.groups() if g), "")
+            return normalize_algorithm(raw)
         return self.algorithm
 
 
@@ -120,8 +122,26 @@ def normalize_algorithm(raw: str) -> str:
         return "3DES"
     if low == "arc4":
         return "RC4"
-    if low.startswith("crypto/mlkem") or re.fullmatch(r"ml[-_]?kem", low):
+    if low.startswith("crypto/mlkem"):
         return "ML-KEM"
+    m = re.fullmatch(r"ml[-_]?(kem|dsa)[-_]?(\d+)?", low)
+    if m:
+        return f"ML-{m.group(1).upper()}" + (f"-{m.group(2)}" if m.group(2) else "")
+    if low.startswith("kyber"):
+        return "Kyber (pre-standard ML-KEM)"
+    if low.startswith("dilithium"):
+        return "Dilithium (pre-standard ML-DSA)"
+    hybrids = {
+        "x25519mlkem768": "X25519MLKEM768",
+        "secp256r1mlkem768": "SecP256r1MLKEM768",
+        "secp384r1mlkem1024": "SecP384r1MLKEM1024",
+    }
+    if low in hybrids:
+        return hybrids[low]
+    if low.startswith("falcon"):
+        return "Falcon (FN-DSA)"
+    if low.startswith("sphincs") or re.fullmatch(r"slh[-_]?dsa", low):
+        return "SLH-DSA"
     if low == "liboqs":
         return "liboqs"
     if low in {"md5", "sha1", "sha-1"}:
