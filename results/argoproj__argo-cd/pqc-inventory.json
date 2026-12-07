@@ -1,7 +1,7 @@
 {
   "root": "/home/runner/work/pqc-inventory/pqc-inventory/target",
   "summary": {
-    "files_scanned": 1638,
+    "files_scanned": 1640,
     "counts": {
       "quantum-vulnerable": 160,
       "cnsa2-gap": 1,
@@ -2146,7 +2146,7 @@
       "algorithm": "github.com/cloudflare/circl",
       "primitive": "other",
       "path": "go.mod",
-      "line": 189,
+      "line": 190,
       "snippet": "github.com/cloudflare/circl v1.6.3 // indirect",
       "recommendation": "",
       "detail": "post-quantum capable",

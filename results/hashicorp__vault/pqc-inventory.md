@@ -1,6 +1,6 @@
 # Post-quantum crypto inventory
 
-**Files scanned:** 6688 · **Quantum-vulnerable:** 254 · **CNSA 2.0 gaps:** 24 · **Legacy:** 4 · **Quantum-safe:** 161 · **PQC readiness:** 39%
+**Files scanned:** 6690 · **Quantum-vulnerable:** 254 · **CNSA 2.0 gaps:** 24 · **Legacy:** 4 · **Quantum-safe:** 161 · **PQC readiness:** 39%
 
 **Quantum-vulnerable algorithms in use:** DSA, ECDH, ECDSA, EdDSA, RSA, X25519
 

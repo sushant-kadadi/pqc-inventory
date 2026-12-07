@@ -1,12 +1,12 @@
 {
   "root": "/home/runner/work/pqc-inventory/pqc-inventory/target",
   "summary": {
-    "files_scanned": 1733,
+    "files_scanned": 1742,
     "counts": {
       "quantum-vulnerable": 54,
       "cnsa2-gap": 0,
       "legacy": 0,
-      "quantum-safe": 4,
+      "quantum-safe": 10,
       "crypto-library": 1
     },
     "algorithms": [
@@ -14,7 +14,7 @@
       "EdDSA",
       "RSA"
     ],
-    "readiness": 0.069
+    "readiness": 0.156
   },
   "findings": [
     {
@@ -726,7 +726,7 @@
       "algorithm": "golang.org/x/crypto",
       "primitive": "other",
       "path": "go.mod",
-      "line": 104,
+      "line": 106,
       "snippet": "golang.org/x/crypto v0.59.0",
       "recommendation": "",
       "detail": "classical crypto library",
@@ -740,7 +740,33 @@
       "primitive": "kem",
       "path": "pkg/tls/certificate.go",
       "line": 46,
-      "snippet": "`x25519mlkem768`: tls.X25519MLKEM768,",
+      "snippet": "// Post-quantum hybrid key exchanges, enabled by default since Go 1.24 for X25519MLKEM768,",
+      "recommendation": "ML-KEM-1024 (FIPS 203) per CNSA 2.0; in TLS, enable hybrid X25519MLKEM768 now as a transition step.",
+      "detail": "",
+      "fingerprint": "51cf8a183b8cc3e6"
+    },
+    {
+      "rule_id": "pqc-algorithm",
+      "category": "quantum-safe",
+      "severity": "info",
+      "algorithm": "SecP256r1MLKEM768",
+      "primitive": "kem",
+      "path": "pkg/tls/certificate.go",
+      "line": 47,
+      "snippet": "// and since Go 1.26 for SecP256r1MLKEM768 and SecP384r1MLKEM1024.",
+      "recommendation": "ML-KEM-1024 (FIPS 203) per CNSA 2.0; in TLS, enable hybrid X25519MLKEM768 now as a transition step.",
+      "detail": "",
+      "fingerprint": "be294fc48a465219"
+    },
+    {
+      "rule_id": "pqc-algorithm",
+      "category": "quantum-safe",
+      "severity": "info",
+      "algorithm": "X25519MLKEM768",
+      "primitive": "kem",
+      "path": "pkg/tls/certificate.go",
+      "line": 48,
+      "snippet": "`x25519mlkem768`:     tls.X25519MLKEM768,",
       "recommendation": "ML-KEM-1024 (FIPS 203) per CNSA 2.0; in TLS, enable hybrid X25519MLKEM768 now as a transition step.",
       "detail": "",
       "fingerprint": "031ad69634e3ac99"
@@ -752,8 +778,8 @@
       "algorithm": "X25519MLKEM768",
       "primitive": "kem",
       "path": "pkg/tls/certificate.go",
-      "line": 47,
-      "snippet": "`X25519MLKEM768`: tls.X25519MLKEM768,",
+      "line": 49,
+      "snippet": "`X25519MLKEM768`:     tls.X25519MLKEM768,",
       "recommendation": "ML-KEM-1024 (FIPS 203) per CNSA 2.0; in TLS, enable hybrid X25519MLKEM768 now as a transition step.",
       "detail": "",
       "fingerprint": "f777f27865e5435a"
@@ -765,7 +791,7 @@
       "algorithm": "SecP256r1MLKEM768",
       "primitive": "kem",
       "path": "pkg/tls/certificate.go",
-      "line": 49,
+      "line": 50,
       "snippet": "`secp256r1mlkem768`:  tls.SecP256r1MLKEM768,",
       "recommendation": "ML-KEM-1024 (FIPS 203) per CNSA 2.0; in TLS, enable hybrid X25519MLKEM768 now as a transition step.",
       "detail": "",
@@ -778,11 +804,63 @@
       "algorithm": "SecP256r1MLKEM768",
       "primitive": "kem",
       "path": "pkg/tls/certificate.go",
-      "line": 50,
+      "line": 51,
       "snippet": "`SecP256r1MLKEM768`:  tls.SecP256r1MLKEM768,",
       "recommendation": "ML-KEM-1024 (FIPS 203) per CNSA 2.0; in TLS, enable hybrid X25519MLKEM768 now as a transition step.",
       "detail": "",
       "fingerprint": "795d3abc96d25d95"
+    },
+    {
+      "rule_id": "pqc-algorithm",
+      "category": "quantum-safe",
+      "severity": "info",
+      "algorithm": "ML-KEM-1024",
+      "primitive": "kem",
+      "path": "pkg/tls/certificate.go",
+      "line": 55,
+      "snippet": "`mlkem1024`: tls.MLKEM1024,",
+      "recommendation": "ML-KEM-1024 (FIPS 203) per CNSA 2.0; in TLS, enable hybrid X25519MLKEM768 now as a transition step.",
+      "detail": "",
+      "fingerprint": "43fb63e485c679a4"
+    },
+    {
+      "rule_id": "pqc-algorithm",
+      "category": "quantum-safe",
+      "severity": "info",
+      "algorithm": "ML-KEM-1024",
+      "primitive": "kem",
+      "path": "pkg/tls/certificate.go",
+      "line": 56,
+      "snippet": "`MLKEM1024`: tls.MLKEM1024,",
+      "recommendation": "ML-KEM-1024 (FIPS 203) per CNSA 2.0; in TLS, enable hybrid X25519MLKEM768 now as a transition step.",
+      "detail": "",
+      "fingerprint": "579ffea47d7efc51"
+    },
+    {
+      "rule_id": "pqc-algorithm",
+      "category": "quantum-safe",
+      "severity": "info",
+      "algorithm": "X25519MLKEM768",
+      "primitive": "kem",
+      "path": "pkg/tls/tlsmanager.go",
+      "line": 112,
+      "snippet": "\"Add X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024 or MLKEM1024 to curvePreferences, \"+",
+      "recommendation": "ML-KEM-1024 (FIPS 203) per CNSA 2.0; in TLS, enable hybrid X25519MLKEM768 now as a transition step.",
+      "detail": "",
+      "fingerprint": "75a59f4d2d3e9feb"
+    },
+    {
+      "rule_id": "pqc-algorithm",
+      "category": "quantum-safe",
+      "severity": "info",
+      "algorithm": "X25519MLKEM768",
+      "primitive": "kem",
+      "path": "pkg/tls/tlsmanager.go",
+      "line": 220,
+      "snippet": "case tls.X25519MLKEM768, tls.SecP256r1MLKEM768, tls.SecP384r1MLKEM1024, tls.MLKEM1024:",
+      "recommendation": "ML-KEM-1024 (FIPS 203) per CNSA 2.0; in TLS, enable hybrid X25519MLKEM768 now as a transition step.",
+      "detail": "",
+      "fingerprint": "abf5cfd63843b42f"
     }
   ]
 }

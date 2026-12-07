@@ -1,6 +1,6 @@
 # Post-quantum crypto inventory
 
-**Files scanned:** 1230 · **Quantum-vulnerable:** 17 · **CNSA 2.0 gaps:** 48 · **Legacy:** 60 · **Quantum-safe:** 0 · **PQC readiness:** 0%
+**Files scanned:** 1235 · **Quantum-vulnerable:** 17 · **CNSA 2.0 gaps:** 48 · **Legacy:** 60 · **Quantum-safe:** 0 · **PQC readiness:** 0%
 
 **Quantum-vulnerable algorithms in use:** DH, ECDSA, RSA, X25519, X448
 
@@ -32,7 +32,7 @@
 | high | `modules/md/md_jws.c:53` | RSA | `md_json_sets("RS256", jprotected, "alg", NULL);` |
 | high | `modules/ssl/ssl_engine_init.c:109` | DH | `DH *dh = DH_new();` |
 | high | `modules/ssl/ssl_engine_init.c:2447` | ECDSA (+1 more in file) | `EC_KEY *eckey = EC_KEY_new_by_curve_name(curve_nid);` |
-| high | `modules/ssl/ssl_engine_kernel.c:1608` | RSA | `if ((type == EVP_PKEY_RSA) \|\| (type == EVP_PKEY_DSA)) {` |
+| high | `modules/ssl/ssl_engine_kernel.c:1741` | RSA | `if ((type == EVP_PKEY_RSA) \|\| (type == EVP_PKEY_DSA)) {` |
 | high | `support/ab.c:901` | RSA | `case EVP_PKEY_RSA:` |
 | high | `support/ab.c:905` | DH | `case EVP_PKEY_DH:` |
 | high | `support/ab.c:910` | ECDSA | `case EVP_PKEY_EC: {` |

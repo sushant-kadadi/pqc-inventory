@@ -1,6 +1,6 @@
 # Post-quantum crypto inventory
 
-**Files scanned:** 3015 · **Quantum-vulnerable:** 46 · **CNSA 2.0 gaps:** 0 · **Legacy:** 3 · **Quantum-safe:** 3 · **PQC readiness:** 6%
+**Files scanned:** 3017 · **Quantum-vulnerable:** 46 · **CNSA 2.0 gaps:** 0 · **Legacy:** 3 · **Quantum-safe:** 4 · **PQC readiness:** 8%
 
 **Quantum-vulnerable algorithms in use:** ECDH, ECDSA, EdDSA, RSA
 
@@ -26,7 +26,7 @@
 | high | `modules/generate/generate.go:9` | ECDSA (+3 more in file) | `"crypto/ecdsa"` |
 | high | `modules/generate/generate.go:10` | EdDSA | `"crypto/ed25519"` |
 | high | `modules/generate/generate.go:13` | RSA | `"crypto/rsa"` |
-| high | `modules/setting/oauth2.go:108` | RSA | `JWTSigningAlgorithm:        "RS256",` |
+| high | `modules/setting/oauth2.go:112` | RSA | `JWTSigningAlgorithm:        "RS256",` |
 | high | `modules/util/keypair.go:9` | RSA | `"crypto/rsa"` |
 | high | `routers/api/packages/chef/auth.go:9` | RSA | `"crypto/rsa"` |
 | high | `services/actions/oidc.go:33` | RSA | `const OIDCSigningAlgorithm = "RS256"` |
@@ -48,6 +48,7 @@
 - `cmd/web_https.go:39`: ML-KEM-1024
 - `cmd/web_https.go:40`: X25519MLKEM768
 - `cmd/web_https.go:41`: SecP256r1MLKEM768
+- `custom/conf/app.example.ini:1608`: ML-DSA-44
 
 ## Crypto libraries in dependencies
 

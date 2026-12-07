@@ -714,7 +714,7 @@
       "algorithm": "X25519MLKEM768",
       "primitive": "kem",
       "path": "lib/vtls/wolfssl.c",
-      "line": 1125,
+      "line": 1070,
       "snippet": "X25519MLKEM768) that wolfSSL_CTX_set1_curves_list() rejects. It needs",
       "recommendation": "ML-KEM-1024 (FIPS 203) per CNSA 2.0; in TLS, enable hybrid X25519MLKEM768 now as a transition step.",
       "detail": "",

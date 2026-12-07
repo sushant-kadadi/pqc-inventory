@@ -1,7 +1,7 @@
 {
   "root": "/home/runner/work/pqc-inventory/pqc-inventory/target",
   "summary": {
-    "files_scanned": 6688,
+    "files_scanned": 6690,
     "counts": {
       "quantum-vulnerable": 254,
       "cnsa2-gap": 24,
@@ -5825,7 +5825,7 @@
       "algorithm": "ML-DSA",
       "primitive": "signature",
       "path": "sdk/helper/keysutil/lock_manager.go",
-      "line": 72,
+      "line": 83,
       "snippet": "// ParameterSet indicates the parameter set to use with ML-DSA and SLH-DSA keys",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",

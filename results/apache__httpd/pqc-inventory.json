@@ -1,7 +1,7 @@
 {
   "root": "/home/runner/work/pqc-inventory/pqc-inventory/target",
   "summary": {
-    "files_scanned": 1230,
+    "files_scanned": 1235,
     "counts": {
       "quantum-vulnerable": 17,
       "cnsa2-gap": 48,
@@ -195,7 +195,7 @@
       "algorithm": "RSA",
       "primitive": "pke",
       "path": "modules/ssl/ssl_engine_kernel.c",
-      "line": 1608,
+      "line": 1741,
       "snippet": "if ((type == EVP_PKEY_RSA) || (type == EVP_PKEY_DSA)) {",
       "recommendation": "ML-KEM-1024 for key establishment and ML-DSA-87 for signatures (CNSA 2.0); RSA encryption has no drop-in PQC equivalent, so move to KEM-based key establishment.",
       "detail": "",

@@ -1,6 +1,6 @@
 # Post-quantum crypto inventory
 
-**Files scanned:** 1733 · **Quantum-vulnerable:** 54 · **CNSA 2.0 gaps:** 0 · **Legacy:** 0 · **Quantum-safe:** 4 · **PQC readiness:** 7%
+**Files scanned:** 1742 · **Quantum-vulnerable:** 54 · **CNSA 2.0 gaps:** 0 · **Legacy:** 0 · **Quantum-safe:** 10 · **PQC readiness:** 16%
 
 **Quantum-vulnerable algorithms in use:** ECDSA, EdDSA, RSA
 
@@ -70,9 +70,15 @@
 ## Already quantum-safe
 
 - `pkg/tls/certificate.go:46`: X25519MLKEM768
-- `pkg/tls/certificate.go:47`: X25519MLKEM768
-- `pkg/tls/certificate.go:49`: SecP256r1MLKEM768
+- `pkg/tls/certificate.go:47`: SecP256r1MLKEM768
+- `pkg/tls/certificate.go:48`: X25519MLKEM768
+- `pkg/tls/certificate.go:49`: X25519MLKEM768
 - `pkg/tls/certificate.go:50`: SecP256r1MLKEM768
+- `pkg/tls/certificate.go:51`: SecP256r1MLKEM768
+- `pkg/tls/certificate.go:55`: ML-KEM-1024
+- `pkg/tls/certificate.go:56`: ML-KEM-1024
+- `pkg/tls/tlsmanager.go:112`: X25519MLKEM768
+- `pkg/tls/tlsmanager.go:220`: X25519MLKEM768
 
 ## Crypto libraries in dependencies
 

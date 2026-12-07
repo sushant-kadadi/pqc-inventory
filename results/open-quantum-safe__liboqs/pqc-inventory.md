@@ -1,6 +1,6 @@
 # Post-quantum crypto inventory
 
-**Files scanned:** 6078 · **Quantum-vulnerable:** 0 · **CNSA 2.0 gaps:** 494 · **Legacy:** 0 · **Quantum-safe:** 3713 · **PQC readiness:** 100%
+**Files scanned:** 6076 · **Quantum-vulnerable:** 0 · **CNSA 2.0 gaps:** 494 · **Legacy:** 0 · **Quantum-safe:** 3713 · **PQC readiness:** 100%
 
 ## Migration priorities
 
@@ -13,7 +13,7 @@
 | Severity | Location | Algorithm | Evidence |
 |---|---|---|---|
 | low | `.github/workflows/extended.yml:12` | AES-128 | `name: AES-128-CTR IV heap overflow (PR 2515) regression` |
-| low | `scripts/copy_from_upstream/copy_from_upstream.yml:148` | AES-128 | `# faest-ref supplies core crypto and .in templates; OQS AES-128/192/256` |
+| low | `scripts/copy_from_upstream/copy_from_upstream.yml:149` | AES-128 | `# faest-ref supplies core crypto and .in templates; OQS AES-128/192/256` |
 | low | `scripts/copy_from_upstream/faest/generate.py:517` | AES-128 (+1 more in file) | ``#ifdef OQS` routing for liboqs primitives (including AES-128/192/256 ECB).` |
 | low | `src/common/ossl_helpers.c:38` | AES-128 (+1 more in file) | `aes128_ecb_ptr = OSSL_FUNC(EVP_CIPHER_fetch)(NULL, "AES-128-ECB", NULL);` |
 | low | `src/kem/frodokem/external/frodo_macrify_reference.c:22` | AES-128 (+1 more in file) | `#if defined(USE_AES128_FOR_A)    // Matrix A generation using AES128, done per 128-bit blo` |

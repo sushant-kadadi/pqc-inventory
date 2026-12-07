@@ -1,7 +1,7 @@
 {
   "root": "/home/runner/work/pqc-inventory/pqc-inventory/target",
   "summary": {
-    "files_scanned": 3877,
+    "files_scanned": 3883,
     "counts": {
       "quantum-vulnerable": 62,
       "cnsa2-gap": 13,

@@ -1,7 +1,7 @@
 {
   "root": "/home/runner/work/pqc-inventory/pqc-inventory/target",
   "summary": {
-    "files_scanned": 6078,
+    "files_scanned": 6076,
     "counts": {
       "quantum-vulnerable": 0,
       "cnsa2-gap": 494,
@@ -33,7 +33,7 @@
       "algorithm": "AES-128",
       "primitive": "block-cipher",
       "path": "scripts/copy_from_upstream/copy_from_upstream.yml",
-      "line": 148,
+      "line": 149,
       "snippet": "# faest-ref supplies core crypto and .in templates; OQS AES-128/192/256",
       "recommendation": "Use AES-256 (CNSA 2.0 requires 256-bit keys).",
       "detail": "",
@@ -14242,7 +14242,7 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
-      "line": 42,
+      "line": 43,
       "snippet": "- SHA3: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
@@ -14255,24 +14255,11 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
-      "line": 43,
+      "line": 44,
       "snippet": "- AES: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
       "fingerprint": "df7c36eb465f1cf2"
-    },
-    {
-      "rule_id": "pqc-algorithm",
-      "category": "quantum-safe",
-      "severity": "info",
-      "algorithm": "liboqs",
-      "primitive": "signature",
-      "path": "docs/algorithms/sig/snova.yml",
-      "line": 57,
-      "snippet": "- SHA3: liboqs",
-      "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
-      "detail": "",
-      "fingerprint": "d142e06f15118b16"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -14282,10 +14269,10 @@
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
       "line": 58,
-      "snippet": "- AES: liboqs",
+      "snippet": "- SHA3: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "df7c36eb465f1cf2"
+      "fingerprint": "d142e06f15118b16"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -14294,11 +14281,11 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
-      "line": 70,
-      "snippet": "- SHA3: liboqs",
+      "line": 59,
+      "snippet": "- AES: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "d142e06f15118b16"
+      "fingerprint": "df7c36eb465f1cf2"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -14308,10 +14295,10 @@
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
       "line": 71,
-      "snippet": "- AES: liboqs",
+      "snippet": "- SHA3: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "df7c36eb465f1cf2"
+      "fingerprint": "d142e06f15118b16"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -14320,11 +14307,11 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
-      "line": 79,
-      "snippet": "- SHA3: liboqs",
+      "line": 72,
+      "snippet": "- AES: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "d142e06f15118b16"
+      "fingerprint": "df7c36eb465f1cf2"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -14334,10 +14321,10 @@
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
       "line": 80,
-      "snippet": "- AES: liboqs",
+      "snippet": "- SHA3: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "df7c36eb465f1cf2"
+      "fingerprint": "d142e06f15118b16"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -14346,11 +14333,11 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
-      "line": 99,
-      "snippet": "- SHA3: liboqs",
+      "line": 81,
+      "snippet": "- AES: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "d142e06f15118b16"
+      "fingerprint": "df7c36eb465f1cf2"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -14360,10 +14347,10 @@
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
       "line": 100,
-      "snippet": "- AES: liboqs",
+      "snippet": "- SHA3: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "df7c36eb465f1cf2"
+      "fingerprint": "d142e06f15118b16"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -14372,11 +14359,11 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
-      "line": 114,
-      "snippet": "- SHA3: liboqs",
+      "line": 101,
+      "snippet": "- AES: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "d142e06f15118b16"
+      "fingerprint": "df7c36eb465f1cf2"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -14386,10 +14373,10 @@
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
       "line": 115,
-      "snippet": "- AES: liboqs",
+      "snippet": "- SHA3: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "df7c36eb465f1cf2"
+      "fingerprint": "d142e06f15118b16"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -14398,11 +14385,11 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
-      "line": 127,
-      "snippet": "- SHA3: liboqs",
+      "line": 116,
+      "snippet": "- AES: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "d142e06f15118b16"
+      "fingerprint": "df7c36eb465f1cf2"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -14412,10 +14399,10 @@
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
       "line": 128,
-      "snippet": "- AES: liboqs",
+      "snippet": "- SHA3: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "df7c36eb465f1cf2"
+      "fingerprint": "d142e06f15118b16"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -14424,11 +14411,11 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
-      "line": 136,
-      "snippet": "- SHA3: liboqs",
+      "line": 129,
+      "snippet": "- AES: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "d142e06f15118b16"
+      "fingerprint": "df7c36eb465f1cf2"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -14438,10 +14425,10 @@
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
       "line": 137,
-      "snippet": "- AES: liboqs",
+      "snippet": "- SHA3: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "df7c36eb465f1cf2"
+      "fingerprint": "d142e06f15118b16"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -14450,11 +14437,11 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
-      "line": 156,
-      "snippet": "- SHA3: liboqs",
+      "line": 138,
+      "snippet": "- AES: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "d142e06f15118b16"
+      "fingerprint": "df7c36eb465f1cf2"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -14464,10 +14451,10 @@
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
       "line": 157,
-      "snippet": "- AES: liboqs",
+      "snippet": "- SHA3: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "df7c36eb465f1cf2"
+      "fingerprint": "d142e06f15118b16"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -14476,11 +14463,11 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
-      "line": 171,
-      "snippet": "- SHA3: liboqs",
+      "line": 158,
+      "snippet": "- AES: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "d142e06f15118b16"
+      "fingerprint": "df7c36eb465f1cf2"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -14490,10 +14477,10 @@
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
       "line": 172,
-      "snippet": "- AES: liboqs",
+      "snippet": "- SHA3: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "df7c36eb465f1cf2"
+      "fingerprint": "d142e06f15118b16"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -14502,11 +14489,11 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
-      "line": 184,
-      "snippet": "- SHA3: liboqs",
+      "line": 173,
+      "snippet": "- AES: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "d142e06f15118b16"
+      "fingerprint": "df7c36eb465f1cf2"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -14516,10 +14503,10 @@
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
       "line": 185,
-      "snippet": "- AES: liboqs",
+      "snippet": "- SHA3: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "df7c36eb465f1cf2"
+      "fingerprint": "d142e06f15118b16"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -14528,11 +14515,11 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
-      "line": 193,
-      "snippet": "- SHA3: liboqs",
+      "line": 186,
+      "snippet": "- AES: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "d142e06f15118b16"
+      "fingerprint": "df7c36eb465f1cf2"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -14542,10 +14529,10 @@
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
       "line": 194,
-      "snippet": "- AES: liboqs",
+      "snippet": "- SHA3: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "df7c36eb465f1cf2"
+      "fingerprint": "d142e06f15118b16"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -14554,11 +14541,11 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
-      "line": 213,
-      "snippet": "- SHA3: liboqs",
+      "line": 195,
+      "snippet": "- AES: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "d142e06f15118b16"
+      "fingerprint": "df7c36eb465f1cf2"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -14568,10 +14555,10 @@
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
       "line": 214,
-      "snippet": "- AES: liboqs",
+      "snippet": "- SHA3: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "df7c36eb465f1cf2"
+      "fingerprint": "d142e06f15118b16"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -14580,11 +14567,11 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
-      "line": 228,
-      "snippet": "- SHA3: liboqs",
+      "line": 215,
+      "snippet": "- AES: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "d142e06f15118b16"
+      "fingerprint": "df7c36eb465f1cf2"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -14594,10 +14581,10 @@
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
       "line": 229,
-      "snippet": "- AES: liboqs",
+      "snippet": "- SHA3: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "df7c36eb465f1cf2"
+      "fingerprint": "d142e06f15118b16"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -14606,11 +14593,11 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
-      "line": 241,
-      "snippet": "- SHA3: liboqs",
+      "line": 230,
+      "snippet": "- AES: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "d142e06f15118b16"
+      "fingerprint": "df7c36eb465f1cf2"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -14620,10 +14607,10 @@
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
       "line": 242,
-      "snippet": "- AES: liboqs",
+      "snippet": "- SHA3: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "df7c36eb465f1cf2"
+      "fingerprint": "d142e06f15118b16"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -14632,11 +14619,11 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
-      "line": 250,
-      "snippet": "- SHA3: liboqs",
+      "line": 243,
+      "snippet": "- AES: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "d142e06f15118b16"
+      "fingerprint": "df7c36eb465f1cf2"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -14646,10 +14633,10 @@
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
       "line": 251,
-      "snippet": "- AES: liboqs",
+      "snippet": "- SHA3: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "df7c36eb465f1cf2"
+      "fingerprint": "d142e06f15118b16"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -14658,11 +14645,11 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
-      "line": 270,
-      "snippet": "- SHA3: liboqs",
+      "line": 252,
+      "snippet": "- AES: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "d142e06f15118b16"
+      "fingerprint": "df7c36eb465f1cf2"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -14672,10 +14659,10 @@
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
       "line": 271,
-      "snippet": "- AES: liboqs",
+      "snippet": "- SHA3: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "df7c36eb465f1cf2"
+      "fingerprint": "d142e06f15118b16"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -14684,11 +14671,11 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
-      "line": 285,
-      "snippet": "- SHA3: liboqs",
+      "line": 272,
+      "snippet": "- AES: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "d142e06f15118b16"
+      "fingerprint": "df7c36eb465f1cf2"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -14698,10 +14685,10 @@
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
       "line": 286,
-      "snippet": "- AES: liboqs",
+      "snippet": "- SHA3: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "df7c36eb465f1cf2"
+      "fingerprint": "d142e06f15118b16"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -14710,11 +14697,11 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
-      "line": 298,
-      "snippet": "- SHA3: liboqs",
+      "line": 287,
+      "snippet": "- AES: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "d142e06f15118b16"
+      "fingerprint": "df7c36eb465f1cf2"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -14724,10 +14711,10 @@
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
       "line": 299,
-      "snippet": "- AES: liboqs",
+      "snippet": "- SHA3: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "df7c36eb465f1cf2"
+      "fingerprint": "d142e06f15118b16"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -14736,11 +14723,11 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
-      "line": 307,
-      "snippet": "- SHA3: liboqs",
+      "line": 300,
+      "snippet": "- AES: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "d142e06f15118b16"
+      "fingerprint": "df7c36eb465f1cf2"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -14750,10 +14737,10 @@
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
       "line": 308,
-      "snippet": "- AES: liboqs",
+      "snippet": "- SHA3: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "df7c36eb465f1cf2"
+      "fingerprint": "d142e06f15118b16"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -14762,11 +14749,11 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
-      "line": 327,
-      "snippet": "- SHA3: liboqs",
+      "line": 309,
+      "snippet": "- AES: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "d142e06f15118b16"
+      "fingerprint": "df7c36eb465f1cf2"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -14776,10 +14763,10 @@
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
       "line": 328,
-      "snippet": "- AES: liboqs",
+      "snippet": "- SHA3: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "df7c36eb465f1cf2"
+      "fingerprint": "d142e06f15118b16"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -14788,11 +14775,11 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
-      "line": 342,
-      "snippet": "- SHA3: liboqs",
+      "line": 329,
+      "snippet": "- AES: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "d142e06f15118b16"
+      "fingerprint": "df7c36eb465f1cf2"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -14802,10 +14789,10 @@
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
       "line": 343,
-      "snippet": "- AES: liboqs",
+      "snippet": "- SHA3: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "df7c36eb465f1cf2"
+      "fingerprint": "d142e06f15118b16"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -14814,11 +14801,11 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
-      "line": 355,
-      "snippet": "- SHA3: liboqs",
+      "line": 344,
+      "snippet": "- AES: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "d142e06f15118b16"
+      "fingerprint": "df7c36eb465f1cf2"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -14828,10 +14815,10 @@
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
       "line": 356,
-      "snippet": "- AES: liboqs",
+      "snippet": "- SHA3: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "df7c36eb465f1cf2"
+      "fingerprint": "d142e06f15118b16"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -14840,11 +14827,11 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
-      "line": 364,
-      "snippet": "- SHA3: liboqs",
+      "line": 357,
+      "snippet": "- AES: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "d142e06f15118b16"
+      "fingerprint": "df7c36eb465f1cf2"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -14854,10 +14841,10 @@
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
       "line": 365,
-      "snippet": "- AES: liboqs",
+      "snippet": "- SHA3: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "df7c36eb465f1cf2"
+      "fingerprint": "d142e06f15118b16"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -14866,11 +14853,11 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
-      "line": 384,
-      "snippet": "- SHA3: liboqs",
+      "line": 366,
+      "snippet": "- AES: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "d142e06f15118b16"
+      "fingerprint": "df7c36eb465f1cf2"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -14880,10 +14867,10 @@
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
       "line": 385,
-      "snippet": "- AES: liboqs",
+      "snippet": "- SHA3: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "df7c36eb465f1cf2"
+      "fingerprint": "d142e06f15118b16"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -14892,11 +14879,11 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
-      "line": 399,
-      "snippet": "- SHA3: liboqs",
+      "line": 386,
+      "snippet": "- AES: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "d142e06f15118b16"
+      "fingerprint": "df7c36eb465f1cf2"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -14906,10 +14893,10 @@
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
       "line": 400,
-      "snippet": "- AES: liboqs",
+      "snippet": "- SHA3: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "df7c36eb465f1cf2"
+      "fingerprint": "d142e06f15118b16"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -14918,11 +14905,11 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
-      "line": 412,
-      "snippet": "- SHA3: liboqs",
+      "line": 401,
+      "snippet": "- AES: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "d142e06f15118b16"
+      "fingerprint": "df7c36eb465f1cf2"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -14932,10 +14919,10 @@
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
       "line": 413,
-      "snippet": "- AES: liboqs",
+      "snippet": "- SHA3: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "df7c36eb465f1cf2"
+      "fingerprint": "d142e06f15118b16"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -14944,11 +14931,11 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
-      "line": 421,
-      "snippet": "- SHA3: liboqs",
+      "line": 414,
+      "snippet": "- AES: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "d142e06f15118b16"
+      "fingerprint": "df7c36eb465f1cf2"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -14958,10 +14945,10 @@
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
       "line": 422,
-      "snippet": "- AES: liboqs",
+      "snippet": "- SHA3: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "df7c36eb465f1cf2"
+      "fingerprint": "d142e06f15118b16"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -14970,11 +14957,11 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
-      "line": 441,
-      "snippet": "- SHA3: liboqs",
+      "line": 423,
+      "snippet": "- AES: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "d142e06f15118b16"
+      "fingerprint": "df7c36eb465f1cf2"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -14984,10 +14971,10 @@
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
       "line": 442,
-      "snippet": "- AES: liboqs",
+      "snippet": "- SHA3: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "df7c36eb465f1cf2"
+      "fingerprint": "d142e06f15118b16"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -14996,11 +14983,11 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
-      "line": 456,
-      "snippet": "- SHA3: liboqs",
+      "line": 443,
+      "snippet": "- AES: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "d142e06f15118b16"
+      "fingerprint": "df7c36eb465f1cf2"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15010,10 +14997,10 @@
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
       "line": 457,
-      "snippet": "- AES: liboqs",
+      "snippet": "- SHA3: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "df7c36eb465f1cf2"
+      "fingerprint": "d142e06f15118b16"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15022,11 +15009,11 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
-      "line": 469,
-      "snippet": "- SHA3: liboqs",
+      "line": 458,
+      "snippet": "- AES: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "d142e06f15118b16"
+      "fingerprint": "df7c36eb465f1cf2"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15036,10 +15023,10 @@
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
       "line": 470,
-      "snippet": "- AES: liboqs",
+      "snippet": "- SHA3: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "df7c36eb465f1cf2"
+      "fingerprint": "d142e06f15118b16"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15048,11 +15035,11 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
-      "line": 478,
-      "snippet": "- SHA3: liboqs",
+      "line": 471,
+      "snippet": "- AES: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "d142e06f15118b16"
+      "fingerprint": "df7c36eb465f1cf2"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15062,10 +15049,10 @@
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
       "line": 479,
-      "snippet": "- AES: liboqs",
+      "snippet": "- SHA3: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "df7c36eb465f1cf2"
+      "fingerprint": "d142e06f15118b16"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15074,11 +15061,11 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
-      "line": 498,
-      "snippet": "- SHA3: liboqs",
+      "line": 480,
+      "snippet": "- AES: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "d142e06f15118b16"
+      "fingerprint": "df7c36eb465f1cf2"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15088,10 +15075,10 @@
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
       "line": 499,
-      "snippet": "- AES: liboqs",
+      "snippet": "- SHA3: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "df7c36eb465f1cf2"
+      "fingerprint": "d142e06f15118b16"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15100,11 +15087,11 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
-      "line": 513,
-      "snippet": "- SHA3: liboqs",
+      "line": 500,
+      "snippet": "- AES: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "d142e06f15118b16"
+      "fingerprint": "df7c36eb465f1cf2"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15114,10 +15101,10 @@
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
       "line": 514,
-      "snippet": "- AES: liboqs",
+      "snippet": "- SHA3: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "df7c36eb465f1cf2"
+      "fingerprint": "d142e06f15118b16"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15126,11 +15113,11 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
-      "line": 526,
-      "snippet": "- SHA3: liboqs",
+      "line": 515,
+      "snippet": "- AES: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "d142e06f15118b16"
+      "fingerprint": "df7c36eb465f1cf2"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15140,10 +15127,10 @@
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
       "line": 527,
-      "snippet": "- AES: liboqs",
+      "snippet": "- SHA3: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "df7c36eb465f1cf2"
+      "fingerprint": "d142e06f15118b16"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15152,11 +15139,11 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
-      "line": 535,
-      "snippet": "- SHA3: liboqs",
+      "line": 528,
+      "snippet": "- AES: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "d142e06f15118b16"
+      "fingerprint": "df7c36eb465f1cf2"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15166,10 +15153,10 @@
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
       "line": 536,
-      "snippet": "- AES: liboqs",
+      "snippet": "- SHA3: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "df7c36eb465f1cf2"
+      "fingerprint": "d142e06f15118b16"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15178,11 +15165,11 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
-      "line": 555,
-      "snippet": "- SHA3: liboqs",
+      "line": 537,
+      "snippet": "- AES: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "d142e06f15118b16"
+      "fingerprint": "df7c36eb465f1cf2"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15192,10 +15179,10 @@
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
       "line": 556,
-      "snippet": "- AES: liboqs",
+      "snippet": "- SHA3: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "df7c36eb465f1cf2"
+      "fingerprint": "d142e06f15118b16"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15204,11 +15191,11 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
-      "line": 570,
-      "snippet": "- SHA3: liboqs",
+      "line": 557,
+      "snippet": "- AES: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "d142e06f15118b16"
+      "fingerprint": "df7c36eb465f1cf2"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15218,10 +15205,10 @@
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
       "line": 571,
-      "snippet": "- AES: liboqs",
+      "snippet": "- SHA3: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "df7c36eb465f1cf2"
+      "fingerprint": "d142e06f15118b16"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15230,11 +15217,11 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
-      "line": 583,
-      "snippet": "- SHA3: liboqs",
+      "line": 572,
+      "snippet": "- AES: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "d142e06f15118b16"
+      "fingerprint": "df7c36eb465f1cf2"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15244,10 +15231,10 @@
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
       "line": 584,
-      "snippet": "- AES: liboqs",
+      "snippet": "- SHA3: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "df7c36eb465f1cf2"
+      "fingerprint": "d142e06f15118b16"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15256,11 +15243,11 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
-      "line": 592,
-      "snippet": "- SHA3: liboqs",
+      "line": 585,
+      "snippet": "- AES: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "d142e06f15118b16"
+      "fingerprint": "df7c36eb465f1cf2"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15270,10 +15257,10 @@
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
       "line": 593,
-      "snippet": "- AES: liboqs",
+      "snippet": "- SHA3: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "df7c36eb465f1cf2"
+      "fingerprint": "d142e06f15118b16"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15282,11 +15269,11 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
-      "line": 612,
-      "snippet": "- SHA3: liboqs",
+      "line": 594,
+      "snippet": "- AES: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "d142e06f15118b16"
+      "fingerprint": "df7c36eb465f1cf2"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15296,10 +15283,10 @@
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
       "line": 613,
-      "snippet": "- AES: liboqs",
+      "snippet": "- SHA3: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "df7c36eb465f1cf2"
+      "fingerprint": "d142e06f15118b16"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15308,11 +15295,11 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
-      "line": 627,
-      "snippet": "- SHA3: liboqs",
+      "line": 614,
+      "snippet": "- AES: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "d142e06f15118b16"
+      "fingerprint": "df7c36eb465f1cf2"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15322,10 +15309,10 @@
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
       "line": 628,
-      "snippet": "- AES: liboqs",
+      "snippet": "- SHA3: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "df7c36eb465f1cf2"
+      "fingerprint": "d142e06f15118b16"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15334,11 +15321,11 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
-      "line": 640,
-      "snippet": "- SHA3: liboqs",
+      "line": 629,
+      "snippet": "- AES: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "d142e06f15118b16"
+      "fingerprint": "df7c36eb465f1cf2"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15348,10 +15335,10 @@
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
       "line": 641,
-      "snippet": "- AES: liboqs",
+      "snippet": "- SHA3: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "df7c36eb465f1cf2"
+      "fingerprint": "d142e06f15118b16"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15360,11 +15347,11 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
-      "line": 649,
-      "snippet": "- SHA3: liboqs",
+      "line": 642,
+      "snippet": "- AES: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "d142e06f15118b16"
+      "fingerprint": "df7c36eb465f1cf2"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15374,10 +15361,10 @@
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
       "line": 650,
-      "snippet": "- AES: liboqs",
+      "snippet": "- SHA3: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "df7c36eb465f1cf2"
+      "fingerprint": "d142e06f15118b16"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15386,11 +15373,11 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
-      "line": 669,
-      "snippet": "- SHA3: liboqs",
+      "line": 651,
+      "snippet": "- AES: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "d142e06f15118b16"
+      "fingerprint": "df7c36eb465f1cf2"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15400,10 +15387,10 @@
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
       "line": 670,
-      "snippet": "- AES: liboqs",
+      "snippet": "- SHA3: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "df7c36eb465f1cf2"
+      "fingerprint": "d142e06f15118b16"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15412,11 +15399,11 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
-      "line": 684,
-      "snippet": "- SHA3: liboqs",
+      "line": 671,
+      "snippet": "- AES: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "d142e06f15118b16"
+      "fingerprint": "df7c36eb465f1cf2"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15426,10 +15413,10 @@
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
       "line": 685,
-      "snippet": "- AES: liboqs",
+      "snippet": "- SHA3: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "df7c36eb465f1cf2"
+      "fingerprint": "d142e06f15118b16"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15438,11 +15425,11 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
-      "line": 697,
-      "snippet": "- SHA3: liboqs",
+      "line": 686,
+      "snippet": "- AES: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "d142e06f15118b16"
+      "fingerprint": "df7c36eb465f1cf2"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15452,10 +15439,10 @@
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
       "line": 698,
-      "snippet": "- AES: liboqs",
+      "snippet": "- SHA3: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "df7c36eb465f1cf2"
+      "fingerprint": "d142e06f15118b16"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15464,11 +15451,11 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
-      "line": 706,
-      "snippet": "- SHA3: liboqs",
+      "line": 699,
+      "snippet": "- AES: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "d142e06f15118b16"
+      "fingerprint": "df7c36eb465f1cf2"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15478,10 +15465,10 @@
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
       "line": 707,
-      "snippet": "- AES: liboqs",
+      "snippet": "- SHA3: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "df7c36eb465f1cf2"
+      "fingerprint": "d142e06f15118b16"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15490,11 +15477,11 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
-      "line": 726,
-      "snippet": "- SHA3: liboqs",
+      "line": 708,
+      "snippet": "- AES: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "d142e06f15118b16"
+      "fingerprint": "df7c36eb465f1cf2"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15504,10 +15491,10 @@
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
       "line": 727,
-      "snippet": "- AES: liboqs",
+      "snippet": "- SHA3: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "df7c36eb465f1cf2"
+      "fingerprint": "d142e06f15118b16"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15516,11 +15503,11 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
-      "line": 741,
-      "snippet": "- SHA3: liboqs",
+      "line": 728,
+      "snippet": "- AES: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "d142e06f15118b16"
+      "fingerprint": "df7c36eb465f1cf2"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15530,10 +15517,10 @@
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
       "line": 742,
-      "snippet": "- AES: liboqs",
+      "snippet": "- SHA3: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "df7c36eb465f1cf2"
+      "fingerprint": "d142e06f15118b16"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15542,11 +15529,11 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
-      "line": 754,
-      "snippet": "- SHA3: liboqs",
+      "line": 743,
+      "snippet": "- AES: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "d142e06f15118b16"
+      "fingerprint": "df7c36eb465f1cf2"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15556,10 +15543,10 @@
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
       "line": 755,
-      "snippet": "- AES: liboqs",
+      "snippet": "- SHA3: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "df7c36eb465f1cf2"
+      "fingerprint": "d142e06f15118b16"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15568,11 +15555,11 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
-      "line": 763,
-      "snippet": "- SHA3: liboqs",
+      "line": 756,
+      "snippet": "- AES: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "d142e06f15118b16"
+      "fingerprint": "df7c36eb465f1cf2"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15582,10 +15569,10 @@
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
       "line": 764,
-      "snippet": "- AES: liboqs",
+      "snippet": "- SHA3: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "df7c36eb465f1cf2"
+      "fingerprint": "d142e06f15118b16"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15594,11 +15581,11 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
-      "line": 783,
-      "snippet": "- SHA3: liboqs",
+      "line": 765,
+      "snippet": "- AES: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "d142e06f15118b16"
+      "fingerprint": "df7c36eb465f1cf2"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15608,10 +15595,10 @@
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
       "line": 784,
-      "snippet": "- AES: liboqs",
+      "snippet": "- SHA3: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "df7c36eb465f1cf2"
+      "fingerprint": "d142e06f15118b16"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15620,11 +15607,11 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
-      "line": 798,
-      "snippet": "- SHA3: liboqs",
+      "line": 785,
+      "snippet": "- AES: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "d142e06f15118b16"
+      "fingerprint": "df7c36eb465f1cf2"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15634,10 +15621,10 @@
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
       "line": 799,
-      "snippet": "- AES: liboqs",
+      "snippet": "- SHA3: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "df7c36eb465f1cf2"
+      "fingerprint": "d142e06f15118b16"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15646,11 +15633,11 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
-      "line": 811,
-      "snippet": "- SHA3: liboqs",
+      "line": 800,
+      "snippet": "- AES: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "d142e06f15118b16"
+      "fingerprint": "df7c36eb465f1cf2"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15660,10 +15647,10 @@
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
       "line": 812,
-      "snippet": "- AES: liboqs",
+      "snippet": "- SHA3: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "df7c36eb465f1cf2"
+      "fingerprint": "d142e06f15118b16"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15672,11 +15659,11 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
-      "line": 820,
-      "snippet": "- SHA3: liboqs",
+      "line": 813,
+      "snippet": "- AES: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "d142e06f15118b16"
+      "fingerprint": "df7c36eb465f1cf2"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15686,10 +15673,10 @@
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
       "line": 821,
-      "snippet": "- AES: liboqs",
+      "snippet": "- SHA3: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "df7c36eb465f1cf2"
+      "fingerprint": "d142e06f15118b16"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15698,11 +15685,11 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
-      "line": 840,
-      "snippet": "- SHA3: liboqs",
+      "line": 822,
+      "snippet": "- AES: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "d142e06f15118b16"
+      "fingerprint": "df7c36eb465f1cf2"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15712,10 +15699,10 @@
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
       "line": 841,
-      "snippet": "- AES: liboqs",
+      "snippet": "- SHA3: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "df7c36eb465f1cf2"
+      "fingerprint": "d142e06f15118b16"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15724,11 +15711,11 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
-      "line": 855,
-      "snippet": "- SHA3: liboqs",
+      "line": 842,
+      "snippet": "- AES: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "d142e06f15118b16"
+      "fingerprint": "df7c36eb465f1cf2"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15738,10 +15725,10 @@
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
       "line": 856,
-      "snippet": "- AES: liboqs",
+      "snippet": "- SHA3: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "df7c36eb465f1cf2"
+      "fingerprint": "d142e06f15118b16"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15750,11 +15737,11 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
-      "line": 868,
-      "snippet": "- SHA3: liboqs",
+      "line": 857,
+      "snippet": "- AES: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "d142e06f15118b16"
+      "fingerprint": "df7c36eb465f1cf2"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15764,10 +15751,10 @@
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
       "line": 869,
-      "snippet": "- AES: liboqs",
+      "snippet": "- SHA3: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "df7c36eb465f1cf2"
+      "fingerprint": "d142e06f15118b16"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15776,11 +15763,11 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
-      "line": 877,
-      "snippet": "- SHA3: liboqs",
+      "line": 870,
+      "snippet": "- AES: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "d142e06f15118b16"
+      "fingerprint": "df7c36eb465f1cf2"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15790,10 +15777,10 @@
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
       "line": 878,
-      "snippet": "- AES: liboqs",
+      "snippet": "- SHA3: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "df7c36eb465f1cf2"
+      "fingerprint": "d142e06f15118b16"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15802,11 +15789,11 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
-      "line": 897,
-      "snippet": "- SHA3: liboqs",
+      "line": 879,
+      "snippet": "- AES: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "d142e06f15118b16"
+      "fingerprint": "df7c36eb465f1cf2"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15816,10 +15803,10 @@
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
       "line": 898,
-      "snippet": "- AES: liboqs",
+      "snippet": "- SHA3: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "df7c36eb465f1cf2"
+      "fingerprint": "d142e06f15118b16"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15828,11 +15815,11 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
-      "line": 912,
-      "snippet": "- SHA3: liboqs",
+      "line": 899,
+      "snippet": "- AES: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "d142e06f15118b16"
+      "fingerprint": "df7c36eb465f1cf2"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15842,10 +15829,10 @@
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
       "line": 913,
-      "snippet": "- AES: liboqs",
+      "snippet": "- SHA3: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "df7c36eb465f1cf2"
+      "fingerprint": "d142e06f15118b16"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15854,11 +15841,11 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
-      "line": 925,
-      "snippet": "- SHA3: liboqs",
+      "line": 914,
+      "snippet": "- AES: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "d142e06f15118b16"
+      "fingerprint": "df7c36eb465f1cf2"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15868,10 +15855,10 @@
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
       "line": 926,
-      "snippet": "- AES: liboqs",
+      "snippet": "- SHA3: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "df7c36eb465f1cf2"
+      "fingerprint": "d142e06f15118b16"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15880,11 +15867,11 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
-      "line": 934,
-      "snippet": "- SHA3: liboqs",
+      "line": 927,
+      "snippet": "- AES: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "d142e06f15118b16"
+      "fingerprint": "df7c36eb465f1cf2"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15894,10 +15881,10 @@
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
       "line": 935,
-      "snippet": "- AES: liboqs",
+      "snippet": "- SHA3: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "df7c36eb465f1cf2"
+      "fingerprint": "d142e06f15118b16"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15906,11 +15893,11 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
-      "line": 954,
-      "snippet": "- SHA3: liboqs",
+      "line": 936,
+      "snippet": "- AES: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "d142e06f15118b16"
+      "fingerprint": "df7c36eb465f1cf2"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15920,10 +15907,10 @@
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
       "line": 955,
-      "snippet": "- AES: liboqs",
+      "snippet": "- SHA3: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "df7c36eb465f1cf2"
+      "fingerprint": "d142e06f15118b16"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15932,11 +15919,11 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
-      "line": 969,
-      "snippet": "- SHA3: liboqs",
+      "line": 956,
+      "snippet": "- AES: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "d142e06f15118b16"
+      "fingerprint": "df7c36eb465f1cf2"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15946,10 +15933,10 @@
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
       "line": 970,
-      "snippet": "- AES: liboqs",
+      "snippet": "- SHA3: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "df7c36eb465f1cf2"
+      "fingerprint": "d142e06f15118b16"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15958,11 +15945,11 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
-      "line": 982,
-      "snippet": "- SHA3: liboqs",
+      "line": 971,
+      "snippet": "- AES: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "d142e06f15118b16"
+      "fingerprint": "df7c36eb465f1cf2"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15972,10 +15959,10 @@
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
       "line": 983,
-      "snippet": "- AES: liboqs",
+      "snippet": "- SHA3: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "df7c36eb465f1cf2"
+      "fingerprint": "d142e06f15118b16"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15984,11 +15971,11 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
-      "line": 991,
-      "snippet": "- SHA3: liboqs",
+      "line": 984,
+      "snippet": "- AES: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "d142e06f15118b16"
+      "fingerprint": "df7c36eb465f1cf2"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -15998,10 +15985,10 @@
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
       "line": 992,
-      "snippet": "- AES: liboqs",
+      "snippet": "- SHA3: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "df7c36eb465f1cf2"
+      "fingerprint": "d142e06f15118b16"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -16010,11 +15997,11 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
-      "line": 1011,
-      "snippet": "- SHA3: liboqs",
+      "line": 993,
+      "snippet": "- AES: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "d142e06f15118b16"
+      "fingerprint": "df7c36eb465f1cf2"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -16024,10 +16011,10 @@
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
       "line": 1012,
-      "snippet": "- AES: liboqs",
+      "snippet": "- SHA3: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "df7c36eb465f1cf2"
+      "fingerprint": "d142e06f15118b16"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -16036,11 +16023,11 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
-      "line": 1026,
-      "snippet": "- SHA3: liboqs",
+      "line": 1013,
+      "snippet": "- AES: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "d142e06f15118b16"
+      "fingerprint": "df7c36eb465f1cf2"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -16050,10 +16037,10 @@
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
       "line": 1027,
-      "snippet": "- AES: liboqs",
+      "snippet": "- SHA3: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "df7c36eb465f1cf2"
+      "fingerprint": "d142e06f15118b16"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -16062,11 +16049,11 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
-      "line": 1039,
-      "snippet": "- SHA3: liboqs",
+      "line": 1028,
+      "snippet": "- AES: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
-      "fingerprint": "d142e06f15118b16"
+      "fingerprint": "df7c36eb465f1cf2"
     },
     {
       "rule_id": "pqc-algorithm",
@@ -16076,19 +16063,6 @@
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
       "line": 1040,
-      "snippet": "- AES: liboqs",
-      "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
-      "detail": "",
-      "fingerprint": "df7c36eb465f1cf2"
-    },
-    {
-      "rule_id": "pqc-algorithm",
-      "category": "quantum-safe",
-      "severity": "info",
-      "algorithm": "liboqs",
-      "primitive": "signature",
-      "path": "docs/algorithms/sig/snova.yml",
-      "line": 1048,
       "snippet": "- SHA3: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
@@ -16101,7 +16075,33 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "docs/algorithms/sig/snova.yml",
+      "line": 1041,
+      "snippet": "- AES: liboqs",
+      "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
+      "detail": "",
+      "fingerprint": "df7c36eb465f1cf2"
+    },
+    {
+      "rule_id": "pqc-algorithm",
+      "category": "quantum-safe",
+      "severity": "info",
+      "algorithm": "liboqs",
+      "primitive": "signature",
+      "path": "docs/algorithms/sig/snova.yml",
       "line": 1049,
+      "snippet": "- SHA3: liboqs",
+      "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
+      "detail": "",
+      "fingerprint": "d142e06f15118b16"
+    },
+    {
+      "rule_id": "pqc-algorithm",
+      "category": "quantum-safe",
+      "severity": "info",
+      "algorithm": "liboqs",
+      "primitive": "signature",
+      "path": "docs/algorithms/sig/snova.yml",
+      "line": 1050,
       "snippet": "- AES: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
@@ -22198,7 +22198,7 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "scripts/copy_from_upstream/copy_from_upstream.yml",
-      "line": 130,
+      "line": 131,
       "snippet": "sig_meta_path: 'integration/liboqs/META_{pretty_name_full}.yml'",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
@@ -22211,7 +22211,7 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "scripts/copy_from_upstream/copy_from_upstream.yml",
-      "line": 131,
+      "line": 132,
       "snippet": "common_meta_path: 'integration/liboqs/META_Common.yml'",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
@@ -22224,7 +22224,7 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "scripts/copy_from_upstream/copy_from_upstream.yml",
-      "line": 137,
+      "line": 138,
       "snippet": "sig_meta_path: 'integration/liboqs/schemes/{pretty_name_full}/META_{pretty_name_full}.yml'",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
@@ -22237,7 +22237,7 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "scripts/copy_from_upstream/copy_from_upstream.yml",
-      "line": 138,
+      "line": 139,
       "snippet": "common_meta_path: 'integration/liboqs/META_Common.yml'",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
@@ -22250,7 +22250,7 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "scripts/copy_from_upstream/copy_from_upstream.yml",
-      "line": 139,
+      "line": 140,
       "snippet": "patches: [sdith-liboqs-integration.patch]",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
@@ -22263,7 +22263,7 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "scripts/copy_from_upstream/copy_from_upstream.yml",
-      "line": 147,
+      "line": 148,
       "snippet": "# Integration metadata and generated wrappers live in liboqs (meta_root).",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
@@ -22276,7 +22276,7 @@
       "algorithm": "liboqs",
       "primitive": "signature",
       "path": "scripts/copy_from_upstream/copy_from_upstream.yml",
-      "line": 152,
+      "line": 153,
       "snippet": "meta_root: liboqs",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
@@ -22289,7 +22289,7 @@
       "algorithm": "Kyber (pre-standard ML-KEM)",
       "primitive": "kem",
       "path": "scripts/copy_from_upstream/copy_from_upstream.yml",
-      "line": 230,
+      "line": 231,
       "snippet": "pretty_name_full: Kyber512",
       "recommendation": "ML-KEM-1024 (FIPS 203) per CNSA 2.0; in TLS, enable hybrid X25519MLKEM768 now as a transition step.",
       "detail": "",
@@ -22302,7 +22302,7 @@
       "algorithm": "Kyber (pre-standard ML-KEM)",
       "primitive": "kem",
       "path": "scripts/copy_from_upstream/copy_from_upstream.yml",
-      "line": 234,
+      "line": 235,
       "snippet": "pretty_name_full: Kyber768",
       "recommendation": "ML-KEM-1024 (FIPS 203) per CNSA 2.0; in TLS, enable hybrid X25519MLKEM768 now as a transition step.",
       "detail": "",
@@ -22315,7 +22315,7 @@
       "algorithm": "Kyber (pre-standard ML-KEM)",
       "primitive": "kem",
       "path": "scripts/copy_from_upstream/copy_from_upstream.yml",
-      "line": 238,
+      "line": 239,
       "snippet": "pretty_name_full: Kyber1024",
       "recommendation": "ML-KEM-1024 (FIPS 203) per CNSA 2.0; in TLS, enable hybrid X25519MLKEM768 now as a transition step.",
       "detail": "",
@@ -22328,7 +22328,7 @@
       "algorithm": "ML-KEM-512",
       "primitive": "kem",
       "path": "scripts/copy_from_upstream/copy_from_upstream.yml",
-      "line": 255,
+      "line": 256,
       "snippet": "pretty_name_full: ML-KEM-512",
       "recommendation": "ML-KEM-1024 (FIPS 203) per CNSA 2.0; in TLS, enable hybrid X25519MLKEM768 now as a transition step.",
       "detail": "",
@@ -22341,7 +22341,7 @@
       "algorithm": "ML-KEM-768",
       "primitive": "kem",
       "path": "scripts/copy_from_upstream/copy_from_upstream.yml",
-      "line": 259,
+      "line": 260,
       "snippet": "pretty_name_full: ML-KEM-768",
       "recommendation": "ML-KEM-1024 (FIPS 203) per CNSA 2.0; in TLS, enable hybrid X25519MLKEM768 now as a transition step.",
       "detail": "",
@@ -22354,7 +22354,7 @@
       "algorithm": "ML-KEM-1024",
       "primitive": "kem",
       "path": "scripts/copy_from_upstream/copy_from_upstream.yml",
-      "line": 263,
+      "line": 264,
       "snippet": "pretty_name_full: ML-KEM-1024",
       "recommendation": "ML-KEM-1024 (FIPS 203) per CNSA 2.0; in TLS, enable hybrid X25519MLKEM768 now as a transition step.",
       "detail": "",
@@ -22367,7 +22367,7 @@
       "algorithm": "ML-DSA-44",
       "primitive": "signature",
       "path": "scripts/copy_from_upstream/copy_from_upstream.yml",
-      "line": 273,
+      "line": 274,
       "snippet": "pretty_name_full: ML-DSA-44",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
@@ -22380,7 +22380,7 @@
       "algorithm": "ML-DSA-65",
       "primitive": "signature",
       "path": "scripts/copy_from_upstream/copy_from_upstream.yml",
-      "line": 278,
+      "line": 279,
       "snippet": "pretty_name_full: ML-DSA-65",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
@@ -22393,7 +22393,7 @@
       "algorithm": "ML-DSA-87",
       "primitive": "signature",
       "path": "scripts/copy_from_upstream/copy_from_upstream.yml",
-      "line": 283,
+      "line": 284,
       "snippet": "pretty_name_full: ML-DSA-87",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
@@ -22406,7 +22406,7 @@
       "algorithm": "Falcon (FN-DSA)",
       "primitive": "signature",
       "path": "scripts/copy_from_upstream/copy_from_upstream.yml",
-      "line": 293,
+      "line": 294,
       "snippet": "pretty_name_full: Falcon-512",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",
@@ -22419,7 +22419,7 @@
       "algorithm": "Falcon (FN-DSA)",
       "primitive": "signature",
       "path": "scripts/copy_from_upstream/copy_from_upstream.yml",
-      "line": 298,
+      "line": 299,
       "snippet": "pretty_name_full: Falcon-1024",
       "recommendation": "ML-DSA-87 (FIPS 204) per CNSA 2.0; for firmware and code signing, LMS or XMSS (NIST SP 800-208). Plan a hybrid period where peers need classical signatures.",
       "detail": "",

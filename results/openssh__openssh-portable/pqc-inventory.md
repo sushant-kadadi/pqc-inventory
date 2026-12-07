@@ -1,6 +1,6 @@
 # Post-quantum crypto inventory
 
-**Files scanned:** 652 · **Quantum-vulnerable:** 203 · **CNSA 2.0 gaps:** 15 · **Legacy:** 9 · **Quantum-safe:** 115 · **PQC readiness:** 36%
+**Files scanned:** 653 · **Quantum-vulnerable:** 220 · **CNSA 2.0 gaps:** 15 · **Legacy:** 9 · **Quantum-safe:** 155 · **PQC readiness:** 41%
 
 **Quantum-vulnerable algorithms in use:** DH, ECDH, ECDSA, EdDSA, RSA, X25519
 
@@ -8,8 +8,8 @@
 
 | Algorithm | Category | Occurrences | Move to |
 |---|---|---|---|
-| ECDSA (signature) | Quantum-vulnerable | 68 | ML-DSA-87 (LMS/XMSS for firmware signing) |
-| RSA (pke) | Quantum-vulnerable | 67 | ML-KEM-1024 for key establishment, ML-DSA-87 for signatures |
+| ECDSA (signature) | Quantum-vulnerable | 84 | ML-DSA-87 (LMS/XMSS for firmware signing) |
+| RSA (pke) | Quantum-vulnerable | 68 | ML-KEM-1024 for key establishment, ML-DSA-87 for signatures |
 | DH (key-agree) | Quantum-vulnerable | 24 | ML-KEM-1024 (hybrid X25519MLKEM768 in TLS now) |
 | EdDSA (signature) | Quantum-vulnerable | 16 | ML-DSA-87 (LMS/XMSS for firmware signing) |
 | AES-128 (block-cipher) | CNSA 2.0 gap | 15 | AES-256 (AES-256-GCM) |
@@ -21,7 +21,7 @@
 | DES (block-cipher) | Legacy / already weak | 1 | AES-256 (AES-256-GCM) |
 | SHA-1 (hash) | Legacy / already weak | 1 | SHA-384 or SHA-512 |
 
-## Findings (227 occurrences in 58 files)
+## Findings (244 occurrences in 59 files)
 
 | Severity | Location | Algorithm | Evidence |
 |---|---|---|---|
@@ -31,23 +31,24 @@
 | high | `kexecdh.c:53` | ECDSA (+1 more in file) | `if ((client_key = EC_KEY_new_by_curve_name(kex->ec_nid)) == NULL) {` |
 | high | `kexecdh.c:173` | ECDH | `if (ECDH_compute_key(kbuf, klen, dh_pub, key, NULL) != (int)klen) {` |
 | high | `kexmlkem768ecdh.c:69` | ECDSA (+1 more in file) | `if ((client_key = EC_KEY_new_by_curve_name(kex->ec_nid)) == NULL) {` |
-| high | `regress/misc/sk-dummy/sk-dummy.c:106` | ECDSA (+4 more in file) | `if ((key = EC_KEY_new_by_curve_name(NID_X9_62_prime256v1)) == NULL) {` |
-| high | `regress/misc/ssh-verify-attestation/ssh-verify-attestation.c:148` | ECDSA (+4 more in file) | `(g = EC_GROUP_new_by_curve_name(NID_X9_62_prime256v1)) == NULL \|\|` |
+| high | `regress/misc/sk-dummy/sk-dummy.c:106` | ECDSA (+8 more in file) | `if ((key = EC_KEY_new_by_curve_name(nid)) == NULL) {` |
+| high | `regress/misc/ssh-verify-attestation/ssh-verify-attestation.c:148` | ECDSA (+6 more in file) | `case NID_X9_62_prime256v1:` |
 | high | `regress/unittests/sshbuf/test_sshbuf_getput_crypto.c:48` | ECDSA (+2 more in file) | `int ec256_nid = NID_X9_62_prime256v1;` |
 | high | `regress/unittests/sshbuf/test_sshbuf_getput_fuzz.c:58` | ECDSA | `eck = EC_KEY_new_by_curve_name(NID_X9_62_prime256v1);` |
-| high | `sk-usbhid.c:609` | ECDSA | `(g = EC_GROUP_new_by_curve_name(NID_X9_62_prime256v1)) == NULL \|\|` |
-| high | `ssh-ecdsa-sk.c:248` | ECDSA (+4 more in file) | `if (key->ecdsa_nid != NID_X9_62_prime256v1)` |
+| high | `sk-usbhid.c:706` | ECDSA (+1 more in file) | `return pack_public_key_ecdsa(NID_X9_62_prime256v1,` |
+| high | `ssh-ecdsa-sk.c:251` | ECDSA (+9 more in file) | `if (key->ecdsa_nid != NID_X9_62_prime256v1)` |
 | high | `ssh-ecdsa.c:50` | ECDSA (+17 more in file) | `NID_X9_62_prime256v1,` |
-| high | `ssh-keygen.c:575` | RSA (+4 more in file) | `if ((rsa = RSA_new()) == NULL)` |
-| high | `ssh-keygen.c:711` | ECDSA | `case EVP_PKEY_EC:` |
+| high | `ssh-keygen.c:583` | RSA (+4 more in file) | `if ((rsa = RSA_new()) == NULL)` |
+| high | `ssh-keygen.c:722` | ECDSA | `case EVP_PKEY_EC:` |
+| high | `ssh-mldsa-ecdsa.c:148` | ECDSA (+2 more in file) | `if ((ec = EC_KEY_new_by_curve_name(NID_secp384r1)) == NULL) {` |
 | high | `ssh-pkcs11.c:1040` | RSA (+2 more in file) | `rsa = RSA_new();` |
 | high | `ssh-pkcs11.c:1314` | ECDSA | `} else if (EVP_PKEY_base_id(evp) == EVP_PKEY_EC) {` |
 | high | `ssh-pkcs11.c:1357` | EdDSA | `} else if (EVP_PKEY_base_id(evp) == EVP_PKEY_ED25519) {` |
 | high | `ssh-rsa.c:132` | RSA (+14 more in file) | `if ((ctx = EVP_PKEY_CTX_new_id(EVP_PKEY_RSA, NULL)) == NULL) {` |
-| high | `ssh-sk.c:211` | ECDSA (+1 more in file) | `key->ecdsa_nid = NID_X9_62_prime256v1;` |
-| high | `sshkey.c:573` | ECDSA (+12 more in file) | `return NID_X9_62_prime256v1;` |
-| high | `sshkey.c:3379` | EdDSA (+1 more in file) | `pkey = EVP_PKEY_new_raw_private_key(EVP_PKEY_ED25519,` |
-| high | `sshkey.c:3584` | RSA (+4 more in file) | `if (EVP_PKEY_base_id(pk) == EVP_PKEY_RSA &&` |
+| high | `ssh-sk.c:211` | ECDSA (+2 more in file) | `nid = NID_X9_62_prime256v1;` |
+| high | `sshkey.c:598` | ECDSA (+12 more in file) | `return NID_X9_62_prime256v1;` |
+| high | `sshkey.c:3404` | EdDSA (+1 more in file) | `pkey = EVP_PKEY_new_raw_private_key(EVP_PKEY_ED25519,` |
+| high | `sshkey.c:3611` | RSA (+4 more in file) | `if (EVP_PKEY_base_id(pk) == EVP_PKEY_RSA &&` |
 | medium | `.git_allowed_signers:1` | EdDSA (+1 more in file) | `dtucker@dtucker.net valid-before="20241206" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKecyjh9aN` |
 | medium | `authfd.c:391` | RSA (+3 more in file) | `if (strcmp(alg, "rsa-sha2-256") == 0 \|\|` |
 | medium | `compat.c:149` | X25519 | `"curve25519-sha256@libssh.org")) == NULL)` |
@@ -57,6 +58,7 @@
 | medium | `kex.h:56` | X25519 (+1 more in file) | `#define	KEX_CURVE25519_SHA256		"curve25519-sha256"` |
 | medium | `myproposal.h:35` | ECDH | `"ecdh-sha2-nistp521" \` |
 | medium | `myproposal.h:41` | DH | `"diffie-hellman-group14-sha256"` |
+| medium | `myproposal.h:67` | RSA | `"rsa-sha2-256"` |
 | medium | `regress/brokenkeys.sh:13` | RSA | `echo "ssh-rsa AAAAB3NzaC1yc2EAAAABIwAAAIEABTM= bad key" > $KEYS` |
 | medium | `regress/ecdsa256_openssh.pub:1` | ECDSA | `ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBDqOsz7dwCxpb2zURC` |
 | medium | `regress/ecdsa384_openssh.pub:1` | ECDSA | `ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBC1HBwZ10JDS23o9kF` |
@@ -73,10 +75,8 @@
 | medium | `regress/misc/fuzz-harness/session_channel_req_fuzz_helper.c:364` | X25519 | `p = "curve25519-sha256";` |
 | medium | `regress/misc/fuzz-harness/ssh_channels_fuzz.cc:249` | X25519 | `p = "curve25519-sha256";` |
 | medium | `regress/misc/fuzz-harness/ssh_client_session_fuzz_helper.c:244` | X25519 | `p = "curve25519-sha256";` |
-| medium | `regress/misc/fuzz-harness/sshd_auth_session_fuzz_helper.c:321` | X25519 | `p = "curve25519-sha256";` |
-| medium | `regress/rsa_openssh.pub:1` | RSA | `ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAAAgQDsilwKcaKN6wSMNd1WgQ9+HRqQEkD0kCTVttrazGu0OhBU3Uko+d` |
 
-_…and 35 more locations. See the CBOM or SARIF output._
+_…and 37 more locations. See the CBOM or SARIF output._
 
 ## Already quantum-safe
 

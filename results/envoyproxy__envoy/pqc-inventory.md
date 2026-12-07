@@ -1,6 +1,6 @@
 # Post-quantum crypto inventory
 
-**Files scanned:** 6925 · **Quantum-vulnerable:** 96 · **CNSA 2.0 gaps:** 57 · **Legacy:** 69 · **Quantum-safe:** 11 · **PQC readiness:** 10%
+**Files scanned:** 6957 · **Quantum-vulnerable:** 96 · **CNSA 2.0 gaps:** 57 · **Legacy:** 69 · **Quantum-safe:** 11 · **PQC readiness:** 10%
 
 **Quantum-vulnerable algorithms in use:** ECDSA, EdDSA, RSA, X25519
 
@@ -57,8 +57,8 @@
 | high | `source/common/quic/envoy_quic_utils.cc:373` | ECDSA (+3 more in file) | `case EVP_PKEY_EC: {` |
 | high | `source/common/quic/envoy_quic_utils.cc:402` | RSA | `case EVP_PKEY_RSA: {` |
 | high | `source/common/quic/quic_server_transport_socket_factory.cc:232` | ECDSA (+1 more in file) | `? Ssl::CurveNIDVector{NID_X9_62_prime256v1, NID_secp384r1, NID_secp521r1}` |
-| high | `source/common/tls/context_impl.cc:252` | ECDSA (+2 more in file) | `case EVP_PKEY_EC: {` |
-| high | `source/common/tls/context_impl.cc:270` | RSA | `case EVP_PKEY_RSA: {` |
+| high | `source/common/tls/context_impl.cc:253` | ECDSA (+2 more in file) | `case EVP_PKEY_EC: {` |
+| high | `source/common/tls/context_impl.cc:271` | RSA | `case EVP_PKEY_RSA: {` |
 | high | `source/common/tls/default_tls_certificate_selector.cc:23` | RSA | `has_rsa_ \|= (pkey_id == EVP_PKEY_RSA);` |
 | high | `source/common/tls/server_context_impl.cc:60` | ECDSA (+2 more in file) | `cnsv.push_back(NID_X9_62_prime256v1);` |
 | high | `source/common/tls/utility.cc:962` | ECDSA | `case EVP_PKEY_EC: {` |
@@ -87,9 +87,9 @@ _…and 8 more locations. See the CBOM or SARIF output._
 - `source/common/tls/context_config_impl.cc:388`: X25519MLKEM768
 - `source/common/tls/server_context_config_impl.cc:105`: X25519MLKEM768
 - `source/common/tls/server_context_config_impl.cc:112`: X25519MLKEM768
-- `tools/spelling/spelling_dictionary.txt:1854`: Kyber (pre-standard ML-KEM)
-- `tools/spelling/spelling_dictionary.txt:1855`: ML-KEM
-- `tools/spelling/spelling_dictionary.txt:1858`: X25519MLKEM768
+- `tools/spelling/spelling_dictionary.txt:1864`: Kyber (pre-standard ML-KEM)
+- `tools/spelling/spelling_dictionary.txt:1865`: ML-KEM
+- `tools/spelling/spelling_dictionary.txt:1868`: X25519MLKEM768
 
 ## Crypto libraries in dependencies
 
